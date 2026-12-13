@@ -3,6 +3,7 @@
 // Run: node tests/magicpaws-browser.mjs
 // Optional private real sample: HONKYTONK_SAMPLE=/path/to/rawdata.html
 import assert from 'node:assert/strict';
+import { appAssets } from '../automation/static-assets.mjs';
 import {readFileSync} from 'node:fs';
 import {createRequire} from 'node:module';
 const require=createRequire(import.meta.url);
@@ -18,7 +19,11 @@ try {
   await page.route('**/*',async route=>{
     if(route.request().url()==='http://localhost/index2.html')return route.fulfill({body:html,contentType:'text/html'});
     if(route.request().url()==='http://localhost/index.html')return route.fulfill({body:original,contentType:'text/html'});
-    if(route.request().url()==='http://localhost/automation-client.js')return route.fulfill({body:readFileSync(new URL('../automation-client.js',import.meta.url),'utf8'),contentType:'text/javascript'});
+    const url=new URL(route.request().url());
+    const local=url.pathname.slice(1);
+    if(url.origin==='http://localhost'&&appAssets.has(local))return route.fulfill({
+      body:readFileSync(new URL('../'+local,import.meta.url)),contentType:appAssets.get(local)
+    });
     return route.abort();
   });
   await page.goto('http://localhost/index2.html');

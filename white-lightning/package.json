@@ -1,0 +1,8 @@
+{
+  "name": "mowlsint-white-lightning-core",
+  "private": true,
+  "type": "commonjs",
+  "scripts": {
+    "test": "node sync-core.mjs check && node --test tests/core-regression.test.cjs"
+  }
+}

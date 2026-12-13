@@ -1,6 +1,7 @@
 // Real Chromium executes the Cloudflare adapter with local Assets and a map stub.
 // Workflow/API integration uses synthetic providers; no external API or mail.
 import assert from 'node:assert/strict';
+import { appAssets } from '../automation/static-assets.mjs';
 import { createServer } from 'node:http';
 import { readFile, writeFile, mkdir, mkdtemp, rm } from 'node:fs/promises';
 import { resolve, join } from 'node:path';
@@ -22,7 +23,7 @@ const now = new Date('2026-10-04T06:00:00Z'), config = defaultConfig(now), profi
 profile.schedule.anchorDate = '2026-09-01'; profile.topics = ['safety']; profile.enabled = true; profile.recipients = ['synthetic@example.org'];
 await saveConfig(archive, config, null);
 const source = fixtureSource({ scope: scopeKey(profile) });
-const files = new Map([['/index2.html', ['index2.html', 'text/html']], ['/automation-client.js', ['automation-client.js', 'text/javascript']], ['/honkytonk.png', ['honkytonk.png', 'image/png']], ['/honkytonk_mini.png', ['honkytonk_mini.png', 'image/png']]]);
+const files = new Map(Array.from(appAssets, ([file, type]) => ['/' + file, [file, type]]));
 const assetReads = [], env = { BROWSER: {}, ASSETS: { async fetch(request) {
   const path = new URL(request.url).pathname, file = files.get(path); assetReads.push(path);
   return file ? new Response(await readFile(resolve(file[0])), { headers: { 'Content-Type': file[1] } }) : new Response('', { status: 404 });

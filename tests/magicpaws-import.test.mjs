@@ -6,7 +6,7 @@ import test from 'node:test';
 
 // Tests use the code actually embedded in index2, not a second adapter copy.
 const html = readFileSync(new URL('../index2.html', import.meta.url), 'utf8');
-const scripts = [...html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)].map(m=>m[1]);
+const scripts = [...html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)].map(m=>m[1]).filter(js=>js.trim());
 for (const js of scripts) new Script(js);
 const addon = scripts.find(s=>s.includes('isolated, deterministic Magic Paws adapter'));
 assert.ok(addon);

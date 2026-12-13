@@ -1,3 +1,4 @@
+import { appAssets } from './static-assets.mjs';
 import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
@@ -23,7 +24,8 @@ export function createAppServer({ archive, runner, adminToken, allowedOrigins = 
   if (!adminToken || adminToken.length < 24) throw new Error('HONKYTONK_ADMIN_TOKEN must contain at least 24 characters');
   const digest = Buffer.from(hash(adminToken));
   const authorised = req => timingSafeEqual(Buffer.from(hash((req.headers.authorization || '').replace(/^Bearer /, ''))), digest);
-  const staticAssets = new Map([['/', ['index2.html', 'text/html']], ['/index2.html', ['index2.html', 'text/html']], ['/automation-client.js', ['automation-client.js', 'text/javascript']], ['/honkytonk.png', ['honkytonk.png', 'image/png']], ['/honkytonk_mini.png', ['honkytonk_mini.png', 'image/png']], ['/honkytonk.ico', ['honkytonk.ico', 'image/x-icon']]]);
+  const staticAssets = new Map([['/', ['index2.html', 'text/html']],
+    ...Array.from(appAssets, ([file, type]) => ['/' + file, [file, type]])]);
   let executing = false;
   const server = createServer(async (req, res) => {
     const url = new URL(req.url, 'http://localhost'), origin = req.headers.origin;
