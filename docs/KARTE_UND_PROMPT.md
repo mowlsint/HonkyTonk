@@ -41,3 +41,5 @@ Bei lokalen Binnenwasserstraßen-Themen (z. B. Hessen/Wiesbaden, Rhein, Main) gi
 ### Wichtige Grenzen
 
 Ein lokaler Kartentest oder die GitHub CI kann **keine** Live-Erreichbarkeit des Esri-Dienstes beweisen. Der Druckmodus bindet weiterhin externe Kartenbilder ein. Bei sicherheitskritischem Bericht Einsatzpositionen stets gegen Primärquellen verifizieren und keine regionalen Referenzkoordinaten als präzise Ereignisorte verwenden.
+
+Für den aktuellen manuellen Rechercheauftrag und den lokalen Rohdatenimport siehe [White Lightning und manueller Rechercheauftrag](WHITE_LIGHTNING.md).
