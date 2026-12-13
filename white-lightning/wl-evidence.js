@@ -54,7 +54,8 @@
   function getUrls(input) {
     const results = [];
     for (const match of String(input ?? '').matchAll(/https?:\/\/[^\s<>"']+/gi)) {
-      let token = match[0].replace(/[.,;]+$/, '').replace(/\]$/, '');
+      let token = match[0].replace(/[.,;]+$/, '');
+      if (!/^https?:\/\/\[[\da-f:.]+\]$/i.test(token)) token = token.replace(/\]$/, '');
       while (token.endsWith(')') && (token.match(/\)/g) || []).length > (token.match(/\(/g) || []).length) {
         token = token.slice(0, -1);
       }
@@ -115,16 +116,16 @@
       ['GNSS / Navigation', /\b(?:gnss|navtex|navwarn|ecd[iy]s|seefahrtswarnung|gps (?:jamming|spoofing|interference|störung))\b/i],
       ['Häfen / Logistik', /\b(?:port (?:closure|security|strike|congestion)|harbou?r (?:closed|closure)|hafensperrung|hafen.{0,30}(?:geschlossen|gesperrt)|containerterminal|shipyard|reederei|schiffsverkehr)\b/i],
       ['Energie / Offshore', /\b(?:offshore|subsea|wind ?farms?|windparks?|unterseekabel|unterwasserinfrastruktur|lng tanker)\b/i],
-      ['Schiffsverkehr / Schattenflotte', /\b(?:shadow fleet|schattenflotte|ship[- ]to[- ]ship|ais (?:gap|outage|signal|transponder|data|störung)|sts (?:transfer|operation|umlagerung))\b/i],
+      ['Schiffsverkehr / Schattenflotte', /(?<![\p{L}\d_])(?:shadow fleet|schattenflotte|ship[- ]to[- ]ship|ais (?:gap|outage|signal|transponder|data|störung)|sts (?:transfer|operation|umlagerung))(?![\p{L}\d_])/iu],
       ['Maritime Sicherheit', /\b(?:warship|kriegsschiff|frigate|fregatte|corvette|korvette|coast guard|küstenwache|piracy|piraterie|ukmto|sabotage an (?:kabel|leitung))\b/i]
     ];
     const topics = cues.filter(([, pattern]) => pattern.test(excerpt)).map(([topic]) => topic);
     if (maritime && /\b(?:navy|drone|drohne|sanctions|sanktionen|sabotage|hybrid|detained|seized|festgenommen|beschlagnahmt)\b/i.test(excerpt)) {
       topics.push('Maritime Sicherheit');
     }
-    if (maritime && (/\b(?:AIS|STS)\b/.test(excerpt))) topics.push('Schiffsverkehr / Schattenflotte');
+    if (maritime && /(?<![\p{L}\d_])(?:AIS|STS)(?![\p{L}\d_])/u.test(excerpt)) topics.push('Schiffsverkehr / Schattenflotte');
     if (maritime && (/\b(?:ransomware|cyberattack|cyberangriff|ics breach)\b/i.test(excerpt)
-      || (/\b(?:IT|OT)\b/.test(excerpt) && /\b(?:netzwerk|network|system|sicherheitsvorfall|security incident|ausfall|outage)\b/i.test(excerpt)))) {
+      || (/(?<![\p{L}\d_])(?:IT|OT)(?![\p{L}\d_])/u.test(excerpt) && /\b(?:netzwerk|network|system|sicherheitsvorfall|security incident|ausfall|outage)\b/i.test(excerpt)))) {
       topics.push('Cyber / Hafen');
     }
     const signals = dedupeValues([...topics, maritime && 'maritime_context', (vessel || imo || mmsi) && 'vessel_identifier', region && 'declared_region']);

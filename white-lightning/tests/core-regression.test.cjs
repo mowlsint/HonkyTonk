@@ -269,3 +269,60 @@ test('Talkwalker article dates, links and publisher are scoped to each result', 
   assert.equal(parsed.items[0].publication_date.value, '2026-12-12');
   assert.equal(parsed.items[1].publication_date.status, 'partial');
 });
+
+test('numbered First Alert Live Brief and Unicode word boundaries', () => {
+  const two = candidates(parse('First Alert Live Brief\n\n1. Port access\nLink to original source: https://a.example.test/access\n'
+    + '2. Anchorage warning\nLink to original source: https://b.example.test/warning'));
+  assert.deepEqual(two.map(original), ['https://a.example.test/access', 'https://b.example.test/warning']);
+  assert.ok(two.every(record => record.event_date.value === null));
+  assert.deepEqual(C.relevance('StraßAIS data on the ship', 'caféOT system').topics, []);
+});
+
+test('synthetic compound Outlook MSG is read through the shared binary entry point', async () => {
+  // 512-byte header; FAT, directory, mini stream and mini FAT.
+  const bytes = Buffer.alloc(512 * 5);
+  bytes.set([0xd0, 0xcf, 0x11, 0xe0, 0xa1, 0xb1, 0x1a, 0xe1]);
+  const end = 0xfffffffe, free = 0xffffffff;
+  const u32 = (offset, value) => bytes.writeUInt32LE(value, offset);
+  bytes.writeUInt16LE(0x003e, 24);
+  bytes.writeUInt16LE(3, 26);
+  bytes.writeUInt16LE(0xfffe, 28);
+  bytes.writeUInt16LE(9, 30);
+  bytes.writeUInt16LE(6, 32);
+  u32(44, 1); u32(48, 1); u32(56, 4096); u32(60, 3); u32(64, 1); u32(68, end);
+  bytes.fill(255, 76, 512);
+  u32(76, 0);
+  bytes.fill(255, 512, 1024);
+  [0xfffffffd, end, end, end].forEach((value, i) => u32(512 + i * 4, value));
+  const directory = (index, label, type, right, child, start, size) => {
+    const offset = 1024 + index * 128;
+    const name = Buffer.from(label + '\0', 'utf16le');
+    bytes.set(name, offset);
+    bytes.writeUInt16LE(name.length, offset + 64);
+    bytes[offset + 66] = type;
+    bytes[offset + 67] = 1;
+    u32(offset + 68, free); u32(offset + 72, right); u32(offset + 76, child);
+    u32(offset + 116, start); u32(offset + 120, size);
+  };
+  const entries = [
+    ['__substg1.0_0037001F', 'Port security notice'],
+    ['__substg1.0_1000001F', 'The port closed on 2026-12-12.\nLink to original source: https://example.test/notice'],
+    ['__substg1.0_0C1F001F', 'synthetic@example.test']
+  ];
+  let next = 0;
+  bytes.fill(255, 2048);
+  entries.forEach(([tag, value], i) => {
+    const buffer = Buffer.from(value + '\0', 'utf16le');
+    const count = Math.ceil(buffer.length / 64);
+    directory(i + 1, tag, 2, i === entries.length - 1 ? free : i + 2, free, next, buffer.length);
+    bytes.set(buffer, 1536 + next * 64);
+    for (let j = 0; j < count; j++) u32(2048 + (next + j) * 4, j + 1 === count ? end : next + j + 1);
+    next += count;
+  });
+  directory(0, 'Root Entry', 5, free, 1, 2, next * 64);
+  const [record] = candidates(await F.readBytes('message.msg', bytes));
+  assert.equal(record.title, 'Port security notice');
+  assert.equal(record.event_date.value, '2026-12-12');
+  assert.equal(record.provenance.mail_sender, 'synthetic@example.test');
+  assert.equal(original(record), 'https://example.test/notice');
+});

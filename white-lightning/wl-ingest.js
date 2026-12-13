@@ -55,6 +55,8 @@
     const hits = rows.flatMap((line, index) => {
       const heading = alertHeading.exec(line);
       if (heading) return [{ index, title: heading[1], update: /^\s*(?:[#*]+\s*)?(?:OSINT\s+)?update\b/i.test(line) }];
+      const numbered = isBrief && /^\s*(?:\*{1,2})?\d{1,2}[.)]\s+(.+?)\s*\*{0,2}\s*$/.exec(line);
+      if (numbered) return [{ index, title: numbered[1], update: false }];
       if (isBrief && /^#{2,3}\s+[^#]/.test(line) && !genericHeader.test(line.replace(/^#+\s*/, ''))) {
         return [{ index, title: line.replace(/^#+\s*/, ''), update: /^\s*#+\s*update\b/i.test(line) }];
       }
@@ -288,7 +290,7 @@
       const mail = M.parseEml(text);
       return result(parseMail(mail, filename, 'eml_mail', meta), { format: 'eml_mail', warnings: mail.warnings });
     }
-    if (/:.*(?:=0A|=0D|=3D|=C[23])/i.test(text) && /=\n|=[\da-f]{2}=[\da-f]{2}/i.test(text)) text = M.quotedPrintable(text);
+    if (/(?:=\r?\n|=[\da-f]{2}=[\da-f]{2}|\bhref=3D)/i.test(text)) text = M.quotedPrintable(text);
     if (/\.html?$/i.test(filename) || /^(?:<!doctype html|<html\b|<body\b)/i.test(text)) text = M.htmlToText(text);
     const mailLike = [...text.matchAll(mailHeaders)].length >= 2 || M.isFailureSubject(firstLine(text)) || M.isTechnicalLine(firstLine(text));
     if (mailLike && /^(?:from|subject|date|received|return-path|content-type):/i.test(text)) {
