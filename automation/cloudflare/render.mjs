@@ -1,8 +1,9 @@
+import { appAssets } from '../static-assets.mjs';
 import { Buffer } from 'node:buffer';
 import { renderFromContext } from '../render-shared.mjs';
 
 const appOrigin = 'https://honkytonk-render.invalid';
-const assets = new Set(['/index2.html', '/automation-client.js', '/honkytonk.png', '/honkytonk_mini.png']);
+const assets = new Set(Array.from(appAssets.keys(), file => '/' + file));
 export class CloudflareRenderer {
   constructor(env, { launchBrowser, configureContext } = {}) { this.env = env; this.launchBrowser = launchBrowser; this.configureContext = configureContext; }
   checkConfigured() {
@@ -20,7 +21,7 @@ export class CloudflareRenderer {
           try {
             const response = await this.env.ASSETS.fetch(new Request(appOrigin + url.pathname));
             if (!response.ok) return route.abort();
-            return route.fulfill({ body: Buffer.from(await response.arrayBuffer()), contentType: response.headers.get('Content-Type') || 'application/octet-stream' });
+            return route.fulfill({ body: Buffer.from(await response.arrayBuffer()), contentType: appAssets.get(url.pathname.slice(1)) });
           } catch { return route.abort(); }
         }
         if (((url.origin === 'https://services.arcgisonline.com' && url.pathname === '/ArcGIS/rest/services/Ocean/World_Ocean_Base/MapServer/export') || (url.origin === 'https://server.arcgisonline.com' && url.pathname === '/ArcGIS/rest/services/World_Topo_Map/MapServer/export')) || url.protocol === 'data:') return route.continue();

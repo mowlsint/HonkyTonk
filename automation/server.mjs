@@ -1,9 +1,10 @@
+import { appAssets } from './static-assets.mjs';
 import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { timingSafeEqual } from 'node:crypto';
 import { archiveFromEnv, loadConfig, saveConfig, readRuns, loadRecord, ConflictError } from './archive.mjs';
-import { canonicalURL, hash, sourceDocument, iso } from './core.mjs';
+import { canonicalURL, hash, sourceDocument, iso , assertShareableAutomationInput } from './core.mjs';
 import { OpenAIResearcher } from './openai.mjs';
 import { ExistingLayoutRenderer } from './render.mjs';
 import { ResendMailer } from './mail.mjs';
@@ -23,7 +24,8 @@ export function createAppServer({ archive, runner, adminToken, allowedOrigins = 
   if (!adminToken || adminToken.length < 24) throw new Error('HONKYTONK_ADMIN_TOKEN must contain at least 24 characters');
   const digest = Buffer.from(hash(adminToken));
   const authorised = req => timingSafeEqual(Buffer.from(hash((req.headers.authorization || '').replace(/^Bearer /, ''))), digest);
-  const staticAssets = new Map([['/', ['index2.html', 'text/html']], ['/index2.html', ['index2.html', 'text/html']], ['/automation-client.js', ['automation-client.js', 'text/javascript']], ['/honkytonk.png', ['honkytonk.png', 'image/png']], ['/honkytonk_mini.png', ['honkytonk_mini.png', 'image/png']], ['/honkytonk.ico', ['honkytonk.ico', 'image/x-icon']]]);
+  const staticAssets = new Map([['/', ['index2.html', 'text/html']],
+    ...Array.from(appAssets, ([file, type]) => ['/' + file, [file, type]])]);
   let executing = false;
   const server = createServer(async (req, res) => {
     const url = new URL(req.url, 'http://localhost'), origin = req.headers.origin;
@@ -100,10 +102,11 @@ export function createAppServer({ archive, runner, adminToken, allowedOrigins = 
         for (let i = 0; i < body.items.length; i++) {
           const item = body.items[i];
           try {
+            assertShareableAutomationInput(item);
             const sourceURL = canonicalURL(item.url || item.source_url), raw = String(item.raw || item.snippet || item.body || '').trim();
             if (!raw || raw.length > 30000) throw new Error('Source body missing or too large');
             const id = 'import-' + hash(sourceURL + raw).slice(0, 32), path = `sources/imports/${id}.md`;
-            const source = { id, kind: 'import', source_url: sourceURL, title: String(item.title || 'White Lightning import'), published_at: '', event_at: '', published_hint: String(item.date || ''), imported_at: iso(new Date()), language: String(item.language || 'und'), region: profile.region, topics: profile.topics, status: 'pending', body: raw };
+            const source = { id, kind: 'import', source_url: sourceURL, title: String(item.title || 'Automation source'), published_at: '', event_at: '', published_hint: String(item.date || ''), imported_at: iso(new Date()), language: String(item.language || 'und'), region: profile.region, topics: profile.topics, status: 'pending', body: raw };
             if (!await archive.read(path)) await archive.write(path, sourceDocument(source));
             saved++;
           } catch (error) { if (error instanceof ConflictError) saved++; else rejected.push({ item: i + 1, reason: error.message }); }

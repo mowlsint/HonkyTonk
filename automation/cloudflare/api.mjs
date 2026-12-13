@@ -1,6 +1,6 @@
 import { Buffer } from 'node:buffer';
 import { timingSafeEqual, randomUUID } from 'node:crypto';
-import { hash, canonicalURL, sourceDocument, iso, scheduledEnd, runId } from '../core.mjs';
+import { hash, canonicalURL, sourceDocument, iso, scheduledEnd, runId , assertShareableAutomationInput } from '../core.mjs';
 import { ConflictError, loadConfig, saveConfig, loadRecord, saveRecord, readRuns } from '../records.mjs';
 import { reportPath, runPath } from '../runner.mjs';
 import { enqueueJob } from './jobs.mjs';
@@ -99,10 +99,11 @@ export function createWorkerAPI(getRuntime) {
         let saved = 0; const rejected = [];
         for (const [index, item] of body.items.entries()) {
           try {
+            assertShareableAutomationInput(item);
             const source_url = canonicalURL(item.url || item.source_url), raw = String(item.raw || item.snippet || item.body || '').trim();
             if (!raw || raw.length > 30000) throw new Error('Source body missing or too large');
             const id = 'import-' + hash(source_url + raw).slice(0, 32), path = `sources/imports/${id}.md`;
-            if (!await archive.read(path)) await archive.write(path, sourceDocument({ id, kind: 'import', source_url, title: String(item.title || 'White Lightning import'), published_at: '', event_at: '', published_hint: String(item.date || ''), imported_at: iso(new Date()), language: String(item.language || 'und'), region: profile.region, topics: profile.topics, status: 'pending', body: raw }));
+            if (!await archive.read(path)) await archive.write(path, sourceDocument({ id, kind: 'import', source_url, title: String(item.title || 'Automation source'), published_at: '', event_at: '', published_hint: String(item.date || ''), imported_at: iso(new Date()), language: String(item.language || 'und'), region: profile.region, topics: profile.topics, status: 'pending', body: raw }));
             saved++;
           } catch (error) { if (error instanceof ConflictError) saved++; else rejected.push({ item: index + 1, reason: error.message }); }
         }

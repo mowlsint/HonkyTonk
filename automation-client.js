@@ -70,7 +70,7 @@
     $('reportDate').value = payload.meta.report_date;
     $('period').value = payload.meta.period;
     $('region').value = p.region; $('audience').value = p.audience; $('mapMode').value = p.mapMode; $('outputLanguage').value = language;
-    reportMeta = structuredClone(payload.meta); imports = [];
+    reportMeta = structuredClone(payload.meta); reportDiscarded = structuredClone(payload.discarded || null); resetWhiteLightning();
     reports = payload.items.map(item => {
       const report = fromAiObj(item);
       if (report) { report.ht_automation = true; report.places = structuredClone(item.places); }
@@ -104,7 +104,7 @@
   $('automationPreview').addEventListener('click', () => act(async () => { const data = await api('preview', 'POST', { profile_id: profile().id }); $('automationPlan').textContent = JSON.stringify(data, null, 2); status('Plan ohne KI-Aufruf und ohne Versand erstellt. Er verwendet das zuletzt gespeicherte Profil.'); }));
   $('automationRun').addEventListener('click', () => act(async () => { const data = await api('run', 'POST', { profile_id: profile().id }); watchJob(data, 'Entwurf'); status(data.workflow_id || data.status === 'started' ? 'Entwurf im Hintergrund gestartet. Er wird erst nach Freigabe versandt.' : 'Geplante Ausgabe bereits vorhanden: ' + data.status + '. Bericht im Archiv prüfen.'); await refreshRuns(); }));
   $('automationRetry').addEventListener('click', () => act(async () => { const data = await api('run', 'POST', { profile_id: profile().id, retry: true }); watchJob(data, 'Wiederholung'); status('Wiederholung angefordert; gespeicherte Recherche wird wiederverwendet. Status im Archiv prüfen.'); }));
-  $('automationArchiveImports').addEventListener('click', () => act(async () => { const data = await api('sources', 'POST', { profile_id: profile().id, items: imports }); status(`${data.saved} White-Lightning-Blöcke archiviert; ${data.rejected.length} zurückgewiesen.${data.rejected.length ? ' ' + data.rejected.map(r => r.item + ': ' + r.reason).join(' | ') : ''}`); }));
+  $('automationArchiveImports').addEventListener('click', exportWhiteLightningArchive);
   $('automationRefresh').addEventListener('click', () => act(refreshRuns));
   $('automationDraftJson').addEventListener('input', () => { $('automationRelease').disabled = true; status('JSON geändert. Entwurf speichern und neu gerenderte Ausgabe prüfen.'); });
   $('automationDraftSave').addEventListener('click', () => act(async () => {

@@ -3,10 +3,12 @@ import { readFileSync } from 'node:fs';
 import { runInNewContext, Script } from 'node:vm';
 import { webcrypto } from 'node:crypto';
 import test from 'node:test';
+import WLCore from '../white-lightning/wl-core.js';
+const reportContract = readFileSync(new URL('../report-contract.js', import.meta.url), 'utf8');
 
 // Tests use the code actually embedded in index2, not a second adapter copy.
 const html = readFileSync(new URL('../index2.html', import.meta.url), 'utf8');
-const scripts = [...html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)].map(m=>m[1]);
+const scripts = [...html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)].map(m=>m[1]).filter(js=>js.trim());
 for (const js of scripts) new Script(js);
 const addon = scripts.find(s=>s.includes('isolated, deterministic Magic Paws adapter'));
 assert.ok(addon);
@@ -46,7 +48,7 @@ test('section 04 uses explicit click listeners rather than inline handlers',()=>
 });
 test('harmonized report contract requires bilingual executive summaries and paired text exports',()=>{
   for(const required of ['report_summary_de','report_summary_en','priority_findings_de','priority_findings_en','downloadBilingualMarkdown','downloadBilingualText','reportExecutiveSummary']) assert.match(html,new RegExp(required));
-  assert.match(html,/mindestens 300 Zeichen/);
+  assert.match(reportContract,/mindestens 300 Zeichen/);
   assert.match(html,/einschließlich zweisprachiger Gesamtlage/);
 });
 test('routine containers, tankers, fishing and pipelines are not crime or hybrid proof',()=>{
@@ -145,10 +147,11 @@ function exportHarness() {
     if(selector==='#reportView .summarybox')return {set innerHTML(value){node('reportView').innerHTML=node('reportView').innerHTML.replace(/(<div class="summarybox">)[\s\S]*?(<\/div>)/,(_,a,b)=>a+value+b);}};
     return null;
   }};
-  const ctx={console,document,URL,Blob,Date,Map,Set,crypto:webcrypto,location:{href:'https://honkytonk.test/index2.html'},addEventListener(){}};
+  const ctx={WLCore,console,document,URL,Blob,Date,Map,Set,crypto:webcrypto,location:{href:'https://honkytonk.test/index2.html'},addEventListener(){}};
   ctx.window=ctx;
   const script=scripts[0],boot=script.lastIndexOf("['reportDate','period','region','audience'");
   assert.ok(boot>0);
+  runInNewContext(reportContract,ctx);
   runInNewContext(script.slice(0,boot),ctx);
   ctx.download=(name,body,type)=>downloads.push({name,body,type});
   node('reportDate').value='2026-10-04';node('period').value='letzte 48 Stunden';

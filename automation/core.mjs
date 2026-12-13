@@ -185,3 +185,11 @@ export function readSource(text) {
   if (meta.event_at) iso(meta.event_at);
   return { ...meta, body };
 }
+
+export function assertShareableAutomationInput(item) {
+  if (!item || typeof item !== 'object') throw new Error('Quellenobjekt erforderlich');
+  if (item.evidence?.schema?.startsWith('mowlsint.white_lightning.') || item.schema?.startsWith('mowlsint.white_lightning.')
+      || item.keep_reason || item.originalRaw || item.policy === 'local_only_review_before_reuse') {
+    throw new Error('White-Lightning-Rohdaten bleiben im lokalen Prüfbestand.');
+  }
+}

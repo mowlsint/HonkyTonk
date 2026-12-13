@@ -1,3 +1,4 @@
+import { appAssets } from './static-assets.mjs';
 import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
@@ -17,7 +18,7 @@ export class ExistingLayoutRenderer {
   async render(payload, profile) {
     const require = createRequire(import.meta.url);
     const { chromium } = require('playwright');
-    const assets = new Map([['/index2.html', ['index2.html', 'text/html']], ['/automation-client.js', ['automation-client.js', 'text/javascript']], ['/honkytonk.png', ['honkytonk.png', 'image/png']], ['/honkytonk_mini.png', ['honkytonk_mini.png', 'image/png']]]);
+    const assets = new Map(Array.from(appAssets, ([file, type]) => ['/' + file, [file, type]]));
     const server = createServer(async (req, res) => {
       const asset = assets.get(new URL(req.url, 'http://localhost').pathname);
       if (!asset) { res.writeHead(404); res.end(); return; }

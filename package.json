@@ -7,7 +7,7 @@
   },
   "scripts": {
     "build:cloudflare-pages": "node scripts/build-cloudflare-pages.mjs",
-    "test": "node --test tests/*.test.mjs",
+    "test": "npm run test:white-lightning && node --test tests/*.test.mjs",
     "automation:serve": "node scripts/honkytonk-automation.mjs serve",
     "automation:plan": "node scripts/honkytonk-automation.mjs plan",
     "automation:tick": "node scripts/honkytonk-automation.mjs tick",
@@ -16,7 +16,8 @@
     "check:cloudflare-worker": "npm run build:cloudflare-worker && wrangler deploy --config wrangler.worker.jsonc --dry-run --outdir .wrangler/dry-run",
     "deploy:cloudflare-worker": "npm run build:cloudflare-worker && wrangler deploy --config wrangler.worker.jsonc",
     "dev:cloudflare-worker": "npm run build:cloudflare-worker && wrangler dev --config wrangler.worker.jsonc",
-    "test:cloudflare-runtime": "node tests/cloudflare-runtime.mjs"
+    "test:cloudflare-runtime": "node tests/cloudflare-runtime.mjs",
+    "test:white-lightning": "node white-lightning/sync-core.mjs check && node --test white-lightning/tests/core-regression.test.cjs"
   },
   "dependencies": {
     "@cloudflare/playwright": "1.3.6",

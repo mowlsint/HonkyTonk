@@ -1,6 +1,6 @@
 # Daily Honky Tonk – separate Magic-Paws-Version
 
-`index.html` bleibt unverändert. `index2.html` enthält weiterhin den kompatiblen lokalen HTML-/JSON-Rohimport unter **02a** sowie White Lightning, Prompt, Editor, Archiv und Druckfunktionen. Der bisherige direkte Magic-Paws-Abruf und seine Tokenfelder wurden entfernt; HonkyTonk greift nicht auf MagicPaws zu. Veraltete lokale Abruf-Tokens werden beim Start gelöscht.
+Beide Editorvarianten nutzen den [gemeinsamen White Lightning Core](WHITE_LIGHTNING.md). `index2.html` bietet zusätzlich den direkten lokalen Magic-Paws-HTML-/JSON-Import unter **02a**. Der bisherige direkte Magic-Paws-Abruf und seine Tokenfelder wurden entfernt; HonkyTonk greift nicht auf MagicPaws zu. Veraltete lokale Abruf-Tokens werden beim Start gelöscht.
 
 Die eigenständige optionale Automatik ist in [AUTOMATION.md](AUTOMATION.md) beschrieben. Diese Datei dokumentiert ausschließlich den lokalen Kompatibilitätsimport.
 
