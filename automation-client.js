@@ -70,7 +70,7 @@
     $('reportDate').value = payload.meta.report_date;
     $('period').value = payload.meta.period;
     $('region').value = p.region; $('audience').value = p.audience; $('mapMode').value = p.mapMode; $('outputLanguage').value = language;
-    reportMeta = structuredClone(payload.meta); resetWhiteLightning();
+    reportMeta = structuredClone(payload.meta); reportDiscarded = structuredClone(payload.discarded || null); resetWhiteLightning();
     reports = payload.items.map(item => {
       const report = fromAiObj(item);
       if (report) { report.ht_automation = true; report.places = structuredClone(item.places); }

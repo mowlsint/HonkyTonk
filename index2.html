@@ -58,7 +58,7 @@
 </section>
 
 <section class="panel"><h2>02 · MOwlSINT White Lightning</h2><p class="small"><b>Rohdatendestillerie ohne KI-Zusammenfassung.</b> Entfernt Mailheader/Footer, quoted-printable-Müll, Warnbanner und Syndication-Dubletten. Zerlegt Talkwalker-, DataMinr-/Mail-, Daily-Honkytonk- und Voodoo-Whiskers-JSON-Exporte in kompakte Importblöcke.</p><input id="fileInput" type="file" multiple accept=".txt,.csv,.tsv,.json,.jsonl,.html,.htm,.md,.markdown,.eml,.msg,.pdf,.docx"><label><input id="whiteLightningEnabled" type="checkbox" checked style="width:auto;margin-right:6px"> White Lightning beim Import verwenden</label><div class="row3"><div><label>Modus</label><select id="wlMode"><option value="conservative">konservativ</option><option value="normal" selected>normal</option><option value="aggressive">aggressiv</option></select></div><div><label>Max. Blöcke</label><input id="wlMaxBlocks" type="number" min="5" max="250" value="60"></div><div><label>Max. Zeichen/Block</label><input id="wlMaxChars" type="number" min="250" max="2500" step="50" value="900"></div></div><label>Oder Rohtext / Alert-Mail / CSV einfügen</label><textarea id="rawInput" placeholder="Crawler-/Talkwalker-Alert, CSV, HTML-Mailtext oder Trefferliste hier einfügen ..."></textarea><button onclick="ingestRaw()">Rohtext übernehmen</button><button class="ghost" onclick="clearImports()">Import leeren</button><button class="ghost" onclick="exportWhiteLightningArchive()">Prüfbestand als JSON</button><div id="wlStatus" class="small" style="margin-top:6px;color:#f5c86b">White Lightning bereit.</div><h3>Importierte Rohdaten</h3><div id="importList" class="scrollbox"><span class="small">Noch keine Treffer importiert.</span></div></section>
-<section class="panel"><h2>03 · Harmonisierungsprompt</h2><p class="small"><b>Rechercheauftrag für webfähige KI.</b> Die App bereitet Rohdaten und Prompt vor; die eigentliche Websuche erfolgt anschließend durch das Modell, in das du den Prompt kopierst.</p><div class="chips"><span class="chip">UKMTO</span><span class="chip">Marineschifffahrtleitung</span><span class="chip">Maritime Executive</span><span class="chip">gCaptain</span><span class="chip">Vesseltracker</span><span class="chip">Cyber/Drohnen</span><span class="chip">Russland/China</span></div><label><input id="webResearchEnabled" type="checkbox" checked style="width:auto;margin-right:6px" onchange="updatePrompt()"> Crawler + verpflichtende eigene Webrecherche</label><label><input id="mandatoryMaritimeSources" type="checkbox" checked style="width:auto;margin-right:6px" onchange="updatePrompt()"> UKMTO, Marineschifffahrtleitung, Maritime Executive, gCaptain und Vesseltracker verpflichtend prüfen</label><label><input id="cyberDroneDeepSearch" type="checkbox" checked style="width:auto;margin-right:6px" onchange="updatePrompt()"> Cyber-/IT-/OT- und hybrides Drohnen-/Spionagelagebild vertieft prüfen</label><label><input id="russiaChinaEconomicSecurity" type="checkbox" checked style="width:auto;margin-right:6px" onchange="updatePrompt()"> Russland-/China-Lagebild: Wirtschaftsspionage, Einfluss, maritime Handels-/Lieferketten prüfen</label><label><input id="negativeCoverageNotes" type="checkbox" checked style="width:auto;margin-right:6px" onchange="updatePrompt()"> Negativmeldungen im search_coverage-Block verlangen, wenn Pflichtbereiche ohne Treffer bleiben</label><button class="purple" onclick="copyPromptWithImports()">Prompt + Rohdaten kopieren</button><button class="ghost" onclick="downloadPromptWithImports()">Prompt + Rohdaten als TXT</button><label>Prompt-Vorschau</label><textarea id="promptBox" class="promptbox" readonly></textarea></section>
+<section class="panel"><h2>03 · Harmonisierungsprompt</h2><details><summary>Recherchebudget</summary><div class="row"><label>Profil<select id="researchPreset"><option value="compact">Kompakt</option><option value="standard" selected>Standard</option><option value="deep">Vertieft</option></select></label><label>Suchabfragen<input id="researchQueries" type="number" min="1" value="40"></label><label>Quellenöffnungen<input id="researchReads" type="number" min="1" value="80"></label><label>Nachrecherchen je Kandidat<input id="researchFollowups" type="number" min="1" value="2"></label></div></details><p class="small"><b>Rechercheauftrag für webfähige KI.</b> Die App bereitet Rohdaten und Prompt vor; die eigentliche Websuche erfolgt anschließend durch das Modell, in das du den Prompt kopierst.</p><div class="chips"><span class="chip">UKMTO</span><span class="chip">Marineschifffahrtleitung</span><span class="chip">Maritime Executive</span><span class="chip">gCaptain</span><span class="chip">Vesseltracker</span><span class="chip">Cyber/Drohnen</span><span class="chip">Russland/China</span></div><label><input id="webResearchEnabled" type="checkbox" checked style="width:auto;margin-right:6px" onchange="updatePrompt()"> Crawler + verpflichtende eigene Webrecherche</label><label><input id="mandatoryMaritimeSources" type="checkbox" checked style="width:auto;margin-right:6px" onchange="updatePrompt()"> UKMTO, Marineschifffahrtleitung, Maritime Executive, gCaptain und Vesseltracker verpflichtend prüfen</label><label><input id="cyberDroneDeepSearch" type="checkbox" checked style="width:auto;margin-right:6px" onchange="updatePrompt()"> Cyber-/IT-/OT- und hybrides Drohnen-/Spionagelagebild vertieft prüfen</label><label><input id="russiaChinaEconomicSecurity" type="checkbox" checked style="width:auto;margin-right:6px" onchange="updatePrompt()"> Russland-/China-Lagebild: Wirtschaftsspionage, Einfluss, maritime Handels-/Lieferketten prüfen</label><label><input id="negativeCoverageNotes" type="checkbox" checked style="width:auto;margin-right:6px" onchange="updatePrompt()"> Negativmeldungen im search_coverage-Block verlangen, wenn Pflichtbereiche ohne Treffer bleiben</label><button class="purple" onclick="copyPromptWithImports()">Prompt + Rohdaten kopieren</button><button class="ghost" onclick="downloadPromptWithImports()">Prompt + Rohdaten als TXT</button><label>Prompt-Vorschau</label><textarea id="promptBox" class="promptbox" readonly></textarea></section>
 <section class="panel ki-input-panel"><h2>04 · Harmonisiertes KI-Ergebnis</h2><label>KI-Ausgabe einfügen</label><textarea id="aiOutput" placeholder="Hier die harmonisierte KI-JSON-Ausgabe einfügen. Akzeptiert reines JSON oder einen kopierbaren json-Codeblock mit einem JSON-Objekt aus meta, items und discarded."></textarea><button id="aiImportButton" class="ok" type="button">Harmonisierte Ausgabe in Report übernehmen</button><div id="importStatus" class="small" style="margin-top:6px;color:#f5c86b"></div><div class="row"><button id="jsonValidateButton" class="cyan" type="button">JSON prüfen / formatieren</button><button id="jsonCopyButton" class="ghost" type="button">JSON-Fenster kopieren</button></div><button id="reportJsonButton" class="ghost" type="button">Report-JSON erzeugen</button><button id="jsonMirrorButton" class="ghost" type="button">KI-Rohtext ins JSON-Fenster</button><label>Kopierbares JSON-Fenster / Roh-JSON</label><textarea id="jsonOutputBox" class="json-output-box" readonly onfocus="this.select()" placeholder="Hier erscheint die KI-Ausgabe automatisch als kopierbarer Rohtext. Nach JSON-Prüfung wird sie formatiert. Auch ungültiges JSON bleibt hier sichtbar und kopierbar."></textarea><div id="jsonStatus" class="small" style="margin-top:6px;color:#f5c86b"></div><button id="manualAddButton" type="button">Manuelle Meldung hinzufügen</button><button id="reportSortButton" class="ghost" type="button">Meldungen sortieren</button><button id="reportClearButton" class="danger" type="button">Report leeren</button><p class="small">Workflow: Crawler/Talkwalker/Mail hochladen → Prompt mit Rohdaten kopieren → in KI harmonisieren → harmonisierte KI-Ausgabe hier einfügen → Report/PDF erzeugen.</p></section>
 <section class="panel"><div class="editor-tools"><h2>05 · Report Editor</h2><button id="editorToggleBtn" class="ghost editor-toggle" onclick="toggleEditorSize()">Editor groß</button></div>
 <div class="editor-card" style="margin-bottom:12px">
@@ -106,6 +106,7 @@
 <script src="white-lightning/wl-ingest.js"></script>
 <script src="white-lightning/wl-files.js"></script>
 <script src="white-lightning-ui.js"></script>
+<script src="report-contract.js"></script>
 <script>
 const LOGO='honkytonk.png';
 const CATS={hybrid:{label:'Hybride Aktivität / Phase Zero',cls:'hybrid',color:'#784fc0'},shadow:{label:'Schattenflotte / Sanktionen',cls:'shadow',color:'#111111'},drugs:{label:'Rauschgiftschmuggel / Maritime Crime',cls:'drugs',color:'#b33131'},iuu:{label:'IUU / illegale Fischerei',cls:'iuu',color:'#166b43'},cyber:{label:'Cyber / Hafen / KRITIS',cls:'cyber',color:'#1f66a5'},safety:{label:'Störung der Schifffahrt / Safety',cls:'safety',color:'#b36b14'},environment:{label:'Umwelt / Pollution',cls:'environment',color:'#247d84'},other:{label:'Sonstige maritime Auffälligkeit',cls:'other',color:'#666666'}};
@@ -177,392 +178,89 @@ function reportPriorityFindings(lang=outputLang()){let key=lang==='en'?'priority
 function reportFileBaseName(lang=outputLang()){return stamp().replaceAll('-','')+'_MOwlSINT_DailyHonkytonk'+(lang==='en'?'_EN':'')}
 
 let imports=[],reports=[],reportMeta={};
+let reportDiscarded=null;
+const HONKY_EXECUTIVE=true;
 const GAZ=[['Wiesbaden',50.0826,8.2415],['Mainz',49.9929,8.2473],['Frankfurt am Main',50.1109,8.6821],['Rüdesheim am Rhein',49.9784,7.9309],['Bingen am Rhein',49.9669,7.8956],['Gernsheim',49.7530,8.4770],['Hamburg',53.55,9.99],['Bremerhaven',53.54,8.58],['Wilhelmshaven',53.52,8.11],['Rotterdam',51.92,4.48],['Antwerpen',51.22,4.40],['Antwerp',51.22,4.40],['Zeebrugge',51.33,3.20],['Vlissingen',51.44,3.57],['Le Havre',49.49,0.11],['Dunkerque',51.03,2.38],['Algeciras',36.13,-5.45],['Valencia',39.47,-0.38],['Barcelona',41.39,2.17],['Vigo',42.24,-8.72],['Sines',37.96,-8.87],['Las Palmas',28.12,-15.43],['Felixstowe',51.96,1.35],['London Gateway',51.50,0.50],['Skagerrak',57.8,9.0],['Kattegat',57.2,11.2],['Öresund',55.9,12.7],['Fehmarnbelt',54.6,11.2],['Kadetrinne',54.7,12.5],['Nordsee',56.2,3.2],['North Sea',56.2,3.2],['Ostsee',57.0,18.0],['Baltic Sea',57.0,18.0],['Ärmelkanal',50.2,-1.5],['English Channel',50.2,-1.5],['Straße von Gibraltar',35.95,-5.65],['Strait of Gibraltar',35.95,-5.65],['Gibraltar',36.14,-5.35],['Bosporus',41.1,29.0],['Dardanellen',40.2,26.4],['Schwarzes Meer',43.3,34.5],['Black Sea',43.3,34.5],['Santos',-23.96,-46.33],['Montevideo',-34.90,-56.20],['Buenos Aires',-34.60,-58.38],['Guayaquil',-2.18,-79.88],['Callao',-12.06,-77.15],['Buenaventura',3.88,-77.03],['Cartagena',10.39,-75.48],['Colon',9.36,-79.90],['Colón',9.36,-79.90],['Panama',8.98,-79.52],['Panama Canal',9.08,-79.68],['Karibik',17,-73],['Caribbean',17,-73],['Mittelamerika',14.5,-87],['Central America',14.5,-87],['Brasilien',-10,-53],['Brazil',-10,-53],['Ecuador',-1.83,-78.18],['Peru',-9.2,-75],['Kolumbien',4.5,-74],['Colombia',4.5,-74],['Westafrika',9,-8],['West Africa',9,-8],['Dakar',14.69,-17.45],['Bissau',11.86,-15.58],['Conakry',9.64,-13.58],['Freetown',8.49,-13.23],['Monrovia',6.31,-10.80],['Abidjan',5.35,-4.01],['Tema',5.67,-0.01],['Lagos',6.46,3.39],['Cape Verde',15.1,-23.6],['Kap Verde',15.1,-23.6],['Mauretanien',20.2,-10.3],['Mauritania',20.2,-10.3],['Marokko',31.8,-7.1],['Morocco',31.8,-7.1],['Suez',30.0,32.55],['Bab el-Mandeb',12.58,43.33],['Hormus',26.57,56.25],['Straße von Hormus',26.57,56.25],['Golf von Guinea',1,3],['Red Sea',20,38],['Rotes Meer',20,38],['Tuapse',44.105,39.074],['Odesa',46.4825,30.7233],['Odessa',46.4825,30.7233],['UAODS',46.4825,30.7233],['Nordatlantik',52.0,-25.0],['North Atlantic',52.0,-25.0],['High North',70.0,5.0],['Hoher Norden',70.0,5.0],['Northwood',51.611,-0.423],['Strait of Dover',51.0,1.5],['Dover Strait',51.0,1.5],['Straße von Dover',51.0,1.5],['UK EEZ',56.0,-3.0],['Murmansk',68.9585,33.0827],['RUMMK',68.9585,33.0827],['Yamal LNG',71.27,72.07],['Arctic LNG-2',69.72,73.95],['Crete',35.2401,24.8093],['Kreta',35.2401,24.8093],['Peloponnes-Vorfeld',36.3,22.4],['Eastern Mediterranean',34.5,29.0],['Östliches Mittelmeer',34.5,29.0],['Gulf of Oman',24.9,58.5],['Golf von Oman',24.9,58.5],['Persian Gulf',26.8,51.5],['Persischer Golf',26.8,51.5],['Strait of Hormuz',26.57,56.25],['Lithuania',55.17,23.88],['Litauen',55.17,23.88],['Dänische Meerengen',55.7,11.5],['Danish Straits',55.7,11.5],['Dover',51.125,1.312],['Calais',50.951,1.858]].map(x=>({name:x[0],lat:x[1],lon:x[2]}));
 function todayISO(){let d=new Date();let y=d.getFullYear();let m=String(d.getMonth()+1).padStart(2,'0');let day=String(d.getDate()).padStart(2,'0');return `${y}-${m}-${day}`}document.getElementById('reportDate').value=todayISO();
-function esc(s){return String(s??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[m]))}function clean(s){return String(s||'').replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim()}function uniq(a){return[...new Set(a.filter(Boolean))]}function fmtDate(s){if(!s)return'';let t=String(s),m=t.match(/(20\d{2})[-/.](\d{1,2})[-/.](\d{1,2})/);if(m)return`${m[3].padStart(2,'0')}.${m[2].padStart(2,'0')}.${m[1]}`;m=t.match(/(\d{1,2})[./-](\d{1,2})[./-](20\d{2})/);if(m)return`${m[1].padStart(2,'0')}.${m[2].padStart(2,'0')}.${m[3]}`;return t.slice(0,10)}function isoFromAny(s){if(!s)return'';let m=String(s).match(/(20\d{2})[-/.](\d{1,2})[-/.](\d{1,2})/);if(m)return`${m[1]}-${m[2].padStart(2,'0')}-${m[3].padStart(2,'0')}`;m=String(s).match(/(\d{1,2})[./-](\d{1,2})[./-](20\d{2})/);if(m)return`${m[3]}-${m[2].padStart(2,'0')}-${m[1].padStart(2,'0')}`;return''}function stamp(){return document.getElementById('reportDate').value||todayISO()}function reportBaseName(){let lang=document.getElementById('outputLanguage')?.value||'de';return stamp().replaceAll('-','')+'_MOwlSINT_DailyHonkytonk'+(lang==='en'?'_EN':'')}function urlsFrom(s){return uniq((String(s||'').match(/https?:\/\/[^\s<>)"']+/g)||[]).map(u=>u.replace(/[.,;]+$/,''))).slice(0,4)}function shortSummary(s){s=clean(s);let p=s.split(/(?<=[.!?])\s+/);let f=p[0]||s;if(f.length<80&&p[1])f=(f+' '+p[1]).trim();return f.length>210?f.slice(0,207)+'…':f}function titleFromText(s){s=clean(s);let l=s.split(/\n|\. /)[0].trim().replace(/^alert:?/i,'').trim();return l.length>95?l.slice(0,92)+'…':(l||'Maritime Auffälligkeit')}function download(n,c,t='text/plain'){let b=new Blob([c],{type:t}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=n;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),500)}
+function esc(s){return String(s??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[m]))}function clean(s){return String(s||'').replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim()}function uniq(a){return[...new Set(a.filter(Boolean))]}function fmtDate(s){if(!s)return'';let t=String(s),m=t.match(/(20\d{2})[-/.](\d{1,2})[-/.](\d{1,2})/);if(m)return`${m[3].padStart(2,'0')}.${m[2].padStart(2,'0')}.${m[1]}`;m=t.match(/(\d{1,2})[./-](\d{1,2})[./-](20\d{2})/);if(m)return`${m[1].padStart(2,'0')}.${m[2].padStart(2,'0')}.${m[3]}`;return t.slice(0,10)}function isoFromAny(value){return WLCore.parseDate(value).value||'';}function stamp(){return document.getElementById('reportDate').value||todayISO()}function reportBaseName(){let lang=document.getElementById('outputLanguage')?.value||'de';return stamp().replaceAll('-','')+'_MOwlSINT_DailyHonkytonk'+(lang==='en'?'_EN':'')}function urlsFrom(s){return uniq((String(s||'').match(/https?:\/\/[^\s<>)"']+/g)||[]).map(u=>u.replace(/[.,;]+$/,''))).slice(0,4)}function shortSummary(s){s=clean(s);let p=s.split(/(?<=[.!?])\s+/);let f=p[0]||s;if(f.length<80&&p[1])f=(f+' '+p[1]).trim();return f.length>210?f.slice(0,207)+'…':f}function titleFromText(s){s=clean(s);let l=s.split(/\n|\. /)[0].trim().replace(/^alert:?/i,'').trim();return l.length>95?l.slice(0,92)+'…':(l||'Maritime Auffälligkeit')}function download(n,c,t='text/plain'){let b=new Blob([c],{type:t}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=n;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),500)}
 function logoTag(){return `<div class="report-logo"><img src="${LOGO}" alt="MOwlSINT Daily Honky-Tonk Logo"></div>`}
 function toggleEditorSize(){let ed=document.getElementById('reportEditor');let on=ed.classList.toggle('expanded');let btn=document.getElementById('editorToggleBtn');if(btn)btn.textContent=on?'Editor normal':'Editor groß'}
-function categoryFor(t){t=(t||'').toLowerCase();if(/cocaine|kokain|drug|narcotic|smuggl|rauschgift|container/.test(t))return'drugs';if(/illegal fishing|iuu|fishing|trawler|fishery|fischerei|eez/.test(t))return'iuu';if(/shadow fleet|sanction|sanktions|dark fleet|oil tanker|insurance|sts transfer|flag hopping/.test(t))return'shadow';if(/cyber|hack|ransomware|terminal|gnss|jamming|spoofing|kritisch|cable|pipeline|wind farm|konverter/.test(t))return'cyber';if(/collision|grounding|fire|blocked|havarie|kollision|brand|rudder|störung/.test(t))return'safety';if(/pollution|oil spill|marpol|umwelt|verschmutz/.test(t))return'environment';if(/hybrid|sabotage|spy|research vessel|military|navy|drone|phase zero|grey zone/.test(t))return'hybrid';return'other'}function severityFor(t){t=(t||'').toLowerCase();if(/fatal|explosion|sabotage|attack|tonnes|major|critical|cable cut|pipeline|armed|detention|arrest/.test(t))return'hoch';if(/seized|detained|collision|grounding|jamming|spoofing|sanction|smuggling|pollution|illegal/.test(t))return'mittel';return'niedrig'}function normalizeCat(v){let t=String(v||'').toLowerCase();if(t.includes('schatten')||t.includes('sanktion')||t.includes('shadow'))return'shadow';if(t.includes('rausch')||t.includes('drogen')||t.includes('drug')||t.includes('kokain')||t.includes('crime'))return'drugs';if(t.includes('iuu')||t.includes('fisch'))return'iuu';if(t.includes('cyber')||t.includes('kriti')||t.includes('hafen')||t.includes('gnss'))return'cyber';if(t.includes('störung')||t.includes('safety')||t.includes('havarie')||t.includes('kollision'))return'safety';if(t.includes('umwelt')||t.includes('pollution')||t.includes('öl')||t.includes('marpol'))return'environment';if(t.includes('hybrid')||t.includes('phase')||t.includes('sabotage')||t.includes('drohne')||t.includes('research'))return'hybrid';return'other'}function normalizeSeverity(v){let t=String(v||'').toLowerCase();if(t.includes('hoch')||t.includes('high'))return'hoch';if(t.includes('niedrig')||t.includes('low'))return'niedrig';return'mittel'}
-function promptRole(audience){
-  if(String(audience||'').toLowerCase().includes('behörden')){
-    return 'Rolle: Du bist ein maritimer Lage- und OSINT-Analyst. Erstelle eine behördlich nutzbare LvU-Unterrichtung aus maritimen OSINT- und Rohdatenhinweisen.'
-  }
-  return 'Rolle: Du bist ein maritimer OSINT-Analyst. Erstelle ein analytisches Kurzmeldungsreporting zu maritimen hybriden Aktivitäten, Phase-Zero-Indikatoren und sonstigen Störungen der Schifffahrt.'
-}
-function modePromptBlock(audience){
-  if(String(audience||'').toLowerCase().includes('behörden')){
-    return `
-
-PROMPT-PROFIL: BEHÖRDENLAGE / LvU-TAUGLICH
-Zweck:
-- Erstelle eine nüchterne, weitergabefähige Unterrichtung für Behörden-/Sicherheitsakteure.
-- Der Text soll unmittelbar für eine Lageunterrichtung nutzbar sein, nicht als spekulativer Analystenvermerk.
-
-Stil und Sprache:
-- Kurz, sachlich, zurückhaltend, lagebildtauglich.
-- Keine dramatisierenden Formulierungen.
-- Keine Hypothesen als Tatsachen formulieren.
-- Unbestätigte Hinweise ausdrücklich als unbestätigt / prüfbedürftig kennzeichnen.
-
-Bewertungslogik:
-- Trenne je Meldung klar: Faktischer Kern, Bewertung, Prüfbedarf.
-- C-Level-Hinweise nur aufnehmen, wenn sie für Sicherheit, Zuständigkeit oder Lagefortschreibung relevant sind.
-- Bei Einzelquellen: zurückhaltend formulieren und keine weitreichenden Schlussfolgerungen ziehen.
-- Behörden-, Gerichts-, Coast-Guard-, Zoll-, Polizei-, Marine-, Hafenbehörden-, UN-/EU-/IMO-/EMSA-/Europol-/Interpol-Quellen bevorzugen.
-
-Ausgabe je Meldung:
-- Kurzmeldung: 80–180 Zeichen, faktisch.
-- Einordnung: 1–2 Sätze mit Relevanz und Begrenzung der Aussagekraft.
-- Prüffelder: konkrete Nachprüfungen, keine allgemeinen Empfehlungen.
-- Schlusslogik im Report: Lagebewertung / Unterrichtungshinweis / Prüfbedarf.
-
-Nicht tun:
-- Keine spekulative Akteurszuschreibung ohne belastbare Quelle.
-- Keine operativen Empfehlungen, die nicht aus den Fakten ableitbar sind.
-- Keine C-Level-Meldungen als gesicherte Lage darstellen.`
-  }
-  return `
-
-PROMPT-PROFIL: OSINT-ANALYST
-Zweck:
-- Erstelle eine analytische Arbeitsgrundlage für OSINT-Auswertung, Mustererkennung und Anschlussrecherche.
-- Der Text darf TTPs, Anomalien, Netzwerke und Hypothesen benennen, solange diese klar gekennzeichnet sind.
-
-Stil und Sprache:
-- Fachlich, analytisch, präzise, aber nicht behördlich-steif.
-- Deutlich zwischen belegt, zusätzlich plausibilisiert und offen unterscheiden.
-- Relevante Muster und Abweichungen aktiv herausarbeiten.
-
-Bewertungslogik:
-- C-Level-Hinweise dürfen aufgenommen werden, wenn sie klar als prüfbedürftig markiert sind und einen analytischen Mehrwert haben.
-- Benenne TTPs, Modus Operandi, Akteurs-/Netzwerkbezüge, Korridore, Chokepoints und Anomalien.
-- Zeige ausdrücklich, welche Informationen für Verifikation fehlen.
-
-Ausgabe je Meldung:
-- Kurzmeldung: 80–180 Zeichen.
-- Einordnung: 2–4 Sätze mit analytischer Relevanz, Musterbezug und Prüflogik.
-- Prüffelder: Anschlussrecherche, Verifikationswege, mögliche Datenquellen.
-- Schlusslogik im Report: Weitere Prüffelder / Anschlussrecherche / Verifikationswege.
-
-Nicht tun:
-- Keine unbelegten Behauptungen als Fakt darstellen.
-- Keine reinen Hintergrundartikel als aktuelle Meldung aufnehmen, wenn sie außerhalb des Zeitfensters liegen.`
-}
-function optChecked(id){let el=document.getElementById(id);return !el||!!el.checked}
-function researchOptionsBlock(){let blocks=[];let web=optChecked('webResearchEnabled');let mandatory=optChecked('mandatoryMaritimeSources');let cyberDrone=optChecked('cyberDroneDeepSearch');let rc=optChecked('russiaChinaEconomicSecurity');let neg=optChecked('negativeCoverageNotes');if(web){blocks.push(`
-PFLICHT-RECHERCHE / SELF-SEARCH, ZWINGEND
-- Nutze die importierten Crawlerdaten nur als Ausgangsmaterial. Der Report darf sich nicht ausschließlich auf diese Rohdaten stützen.
-- Führe zusätzlich eine eigene Webrecherche im angegebenen Zeitfenster durch, sofern das verwendete Modell Webzugriff hat.
-- Wenn Webzugriff nicht verfügbar ist, kennzeichne die Ausgabe als crawlerbasiert und vermerke die fehlende Eigenrecherche im Feld meta.search_coverage.notes_de/notes_en.
-- Verifiziere Crawler-Hinweise aktiv gegen Primärquellen, Behördenmeldungen, maritime Fachmedien oder belastbare Agenturmeldungen. Crawlerdaten allein reichen nur für C-/D-Level.`)}else{blocks.push(`
-RECHERCHEMODUS: CRAWLER-HARMONISIERUNG OHNE LIVE-WEBRECHERCHE
-- Nutze ausschließlich die importierten Rohdaten. Erzeuge keine Behauptung, dass Webquellen selbst geprüft wurden.
-- Setze in meta.search_coverage die Webprüfungen auf false und erkläre dies kurz in notes_de/notes_en.`)}if(mandatory){blocks.push(`
-PFLICHTQUELLEN / MARITIME SELF-SEARCH, ZWINGEND
-- Prüfe im Zeitfenster, sofern erreichbar und öffentlich zugänglich:
-  1. UKMTO: Recent Incidents, Warnings und Advisories.
-  2. Marineschifffahrtleitung sowie relevante Marine-, NATO-Shipping-, Merchant-Shipping-, Coast-Guard- und Schifffahrtswarnstellen.
-  3. The Maritime Executive: https://maritime-executive.com/
-  4. gCaptain: https://gcaptain.com/
-  5. Vesseltracker News: https://www.vesseltracker.com/de/news.html
-  6. Nationale Küstenwachen, Hafenbehörden, Zoll-/Polizeimeldungen, Marine Notices und offizielle Hafen-/Reedereihinweise im Fokusraum.
-- UKMTO- und Marineschifffahrtsleitungs-/Shipping-Warning-Meldungen sind aufzunehmen, wenn sie maritim sicherheitsrelevant und im Zeitfenster liegen.
-- Wenn eine Pflichtquelle keine relevante Meldung enthält oder nicht erreichbar ist, erzeuge keine künstliche Hauptmeldung; vermerke dies im search_coverage-Block.`)}blocks.push(`
-GLOBALE EINBETTUNG MIT EUROPAFILTER
-- Primärfokus bleibt Europa einschließlich Nordsee, Ostsee, Ärmelkanal, Atlantikzugänge, Mittelmeer und Schwarzmeerraum.
-- Meldungen aus Nordamerika, Südamerika, Afrika, Asien und Ozeanien sind aufzunehmen, wenn sie behördlich/gerichtlich/coast-guard-/zoll-/polizeilich/militärisch bestätigt sind und mindestens ein belastbarer Europa-Bezug besteht.
-- Europa-Bezug kann vorliegen bei: EU-/UK-/EWR-Flagge, europäischer Reederei/Manager/Charterer/Versicherer/Klasse, europäischer Crew, europäischem Hafen, Frachtziel Europa, Sanktions-/P&I-/War-Risk-Bezug, Energie-/LNG-/Ölversorgung, Suez-/Mittelmeer-/Atlantik-Zulauf, Drogen-/Waffen-/IUU-/Sanktionsrouten nach Europa oder erheblicher Wirkung auf maritime Lieferketten.
-- Lieferketten sind häufig maritim abhängig: Cyber-, Logistik-, Bahn-/Hinterland-, Zoll- oder Unternehmensmeldungen sind zu prüfen, wenn europäische Hafenbetreiber, Reedereien, Terminalbetreiber, Port Community Systems, TOS/Gate-Systeme oder maritime Dienstleister betroffen sein könnten.`);if(cyberDrone){blocks.push(`
-CYBER-/IT-/OT-PRÜFUNG MIT MARITIMER FOLGEWIRKUNG, ZWINGEND
-- Cybermeldungen sind nicht nur relevant, wenn ein Schiff oder Hafen direkt genannt wird.
-- Prüfe auch Vorfälle bei Reedereien, Charterern, Shipmanagern, Hafenbetreibern, Terminalbetreibern, Logistikdienstleistern, Port Community Systems, Terminal Operating Systems, Gate-/Yard-/Slot-Systemen, Zoll-/Manifest-/Frachtplattformen, VTS, Schleusen, Brücken, Lotsendiensten, Bunker-/LNG-/Energiehäfen, Offshore-Wind, Seekabeln, Pipelines, Konvertern, Umspannwerken und maritimer Sensorik.
-- Quellen aktiv prüfen: BSI, ENISA, nationale CERTs/CSIRTs, NCSC UK, CISA bei Europa-/Supply-Chain-Bezug, Hafen-/Unternehmensmeldungen, Versicherer, maritime ISAC-/Cyberquellen und relevante Nachrichtendienst-/Sicherheitsberichte.
-- Wenn der maritime Bezug indirekt ist, muss eu_relevance_de/en erklären, über welche Lieferkette, Infrastruktur oder Betreiberbeziehung die Relevanz entsteht.
-
-HYBRIDES DROHNENLAGEBILD / MARITIME SPIONAGE, ZWINGEND
-- Suche tiefer nach UAV/USV/UUV-/Drohnenhinweisen mit maritimem Spionage-, Aufklärungs-, Störungs- oder Phase-Zero-Potenzial.
-- Prüfe Drohnen über oder nahe Häfen, LNG-/Ölterminals, Werften, Schleusen, Brücken, Offshore-Windparks, Seekabel-Landepunkten, Marinebasen, Küstenradar, VTS, Lotsstationen, Bahnachsen zu Häfen und Logistikknoten.
-- Prüfe auch Drohnen-/Kamera-/Sensorfunde, RF-/GNSS-/AIS-Anomalien, verdächtige Survey-Aktivitäten, wiederholte Sichtungen, gleiche Räume/Zeitfenster oder mögliche Vorerkundung.
-- Kategorie-Regel: Drohnen in Europa oder europäischem KRITIS-/Hafenumfeld = hybrid/cyber/safety je nach Schwerpunkt. Drohnenangriffe im Ukraine-/Schwarzmeerraum, Roten Meer, Persischen Golf oder anderen Konflikträumen = maritime Geopolitik bzw. safety/shadow, nicht automatisch reine Drohnenrubrik.
-- Wenn keine belastbaren Drohnenhinweise gefunden werden, keine Platzhaltermeldung erzeugen; stattdessen Negativvermerk in meta.search_coverage.`)}if(rc){blocks.push(`
-RUSSLAND-/CHINA-LAGEBILD · WIRTSCHAFTSSPIONAGE, EINFLUSS UND MARITIME WIRTSCHAFT
-- Prüfe zusätzlich Hinweise auf Russland- und China-Bezüge mit maritimem, hafenwirtschaftlichem oder lieferkettenbezogenem Bezug.
-- Nicht jede Handelsbeziehung ist verdächtig. Eine Meldung ist nur aufzunehmen, wenn nachvollziehbarer Lagebildwert besteht: Sanktionen, Dual-Use-Risiko, KRITIS-Bezug, Hafen-/Terminal-/Reederei-/Logistikbezug, Datenzugang, Eigentümer-/Beteiligungsstruktur, ungewöhnliche Routen, politisch sensible Güter, Umgehungsrisiko oder nachrichtendienstlicher Kontext.
-- Prüfe Russland-Bezüge insbesondere bei Getreide-, Dünger-, Kohle-, Öl-, LNG-, Metall-, Holz-, Chemie- und Maschinenhandelsströmen; Import-/Exportbeziehungen über europäische Häfen; russischen oder russlandnahen Reedereien, Charterern, Brokern, Spediteuren, Versicherern und Finanzierungsstrukturen; Sanktionsumgehung, Drittstaaten-Routing, Re-Export, STS, AIS-Lücken, Flaggen-/Managementwechsel; BAFA-, EU-, Zoll-, Unternehmensregister-, Hafen- und Handelskammerhinweisen, sofern verfügbar.
-- Prüfe China-Bezüge insbesondere bei Hafenbeteiligungen, Terminalbetrieb, Port Community Systems, Hafen-IT, Logistikplattformen, Sensorik, Kameras, Drohnen, 5G/Kommunikation, Bahn-/Hinterlandkorridoren, chinesischen Reedereien, Logistikkonzernen, Werften, Ausrüstern, Forschungs-/Survey-Akteuren und maritimen Technologieanbietern.
-- Prüfe wirtschaftliche Einflussnahme, Technologieabfluss, Datenschnittstellen, Abhängigkeiten in Lieferketten und möglichen Dual-Use-Bezug.
-- Quellen aktiv prüfen: BfV, BSI, BAFA, EU-Kommission, Zoll, nationale Sicherheits-/Nachrichtendienstberichte, parlamentarische Drucksachen, Hafenbehörden, Unternehmensmeldungen, Handelsregister, Sanktionslisten, maritime Fachmedien und belastbare Investigativquellen.
-
-MARITIME ECONOMIC SECURITY · PRÜFRASTER
-- Prüfe bei relevanten Meldungen diese Lagebildanker: Hafenbezug, Reedereibezug, sensible/sanktionierte/dual-use-nahe Güter, Zugriff auf Hafen-/Terminal-/Schiffs-/Crew-/Zoll-/Fracht-/AIS-/Sensor-/Logistikdaten, Beteiligungen/Joint Ventures/Konzessionen/langfristige Umschlags- oder Lieferverträge, Drittstaaten-/Zwischenhändler-/Umgehungsbezug und KRITIS-Bezug.
-- Handelsbeziehungen, Hafenumschlag oder Reedereikontakte zu Russland oder China sind nicht automatisch verdächtig.
-- Formuliere keine Verdachtsbehauptung gegen Unternehmen, sofern keine belastbare Quelle einen Compliance-, Sanktions-, Spionage-, Einfluss- oder Dual-Use-Kontext herstellt.
-- Bei rein wirtschaftlichem Bezug nur als Economic-Security-Kontext aufnehmen, nicht als Kriminalitäts- oder Spionagevorwurf. Bei lokalen Unternehmensbezügen besonders vorsichtig formulieren: „prüfbedürftiger wirtschaftlicher Lagebildbezug“, „möglicher Sanktions-/Lieferkettenkontext“, „kein Verdachtsnachweis aus den vorliegenden Quellen“.
-- Russland/China-Lens ist eine Querschnittsprüfung: cyber bei Hafen-IT, shadow bei Sanktionen/Schifffahrt, hybrid bei Drohne/Sensor/Spionage, other/safety bei rein wirtschaftlichem maritimen Lagebildbezug.`)}if(neg){blocks.push(`
-NEGATIVMELDUNGEN / SEARCH COVERAGE, ZWINGEND
-- Wenn in einem Pflichtbereich keine verwertbare aktuelle Meldung gefunden wird, erzeuge keine leere Hauptmeldung und keine Platzhalter-Headline.
-- Dokumentiere die Negativprüfung im Feld meta.search_coverage, z. B. „UKMTO geprüft, keine relevante Meldung im Zeitfenster“ oder „kein belastbarer aktueller Drohnen-/Spionagehinweis mit maritimem Bezug gefunden“.
-- Negativmeldungen sind wichtig, um Suchabdeckung sichtbar zu machen, gehören aber nicht in items[].`)}return blocks.join('\n')}
-function actualResearchWindow(){
-  const period=document.getElementById('period').value;
-  const date=document.getElementById('reportDate').value;
-  const end=date===todayISO()?new Date():new Date(date+'T23:59:59');
-  if(!Number.isFinite(end.getTime()))return 'Endzeit fehlt; keine Datumsgrenzen erfinden.';
+function categoryFor(input){
+  const text=String(input||'').replace(/https?:\/\/\S+/gi,' ');
+  if(/\b(?:cocaine|kokain|narcotics?|drug seizure|rauschgift|drogenschmuggel)\b/i.test(text))return'drugs';
+  if(/\b(?:illegal fishing|iuu|illegale fischerei|licen[cs]e violation)\b/i.test(text))return'iuu';
+  if(/\b(?:shadow fleet|dark fleet|schattenflotte|sanctions evasion|sanktionsumgehung|ship.to.ship|sts transfer)\b/i.test(text))return'shadow';
+  if(/\b(?:oil spill|pollution|marpol|ölverschmutzung|umweltverschmutzung)\b/i.test(text))return'environment';
+  if(/\b(?:collision|grounding|fire aboard|havarie|kollision|schiffsbrand|auf grund gelaufen)\b/i.test(text))return'safety';
+  if(/\b(?:hybrid|sabotage|espionage|spionage|phase zero|grey zone)\b/i.test(text))return'hybrid';
+  const topics=WLCore.relevance('',text).topics;
+  if(topics.some(x=>x==='Cyber / Hafen'||x==='GNSS / Navigation'))return'cyber';
+  return'other';
+}function severityFor(t){t=(t||'').toLowerCase();if(/fatal|explosion|sabotage|attack|tonnes|major|critical|cable cut|pipeline|armed|detention|arrest/.test(t))return'hoch';if(/seized|detained|collision|grounding|jamming|spoofing|sanction|smuggling|pollution|illegal/.test(t))return'mittel';return'niedrig'}function normalizeCat(v){let t=String(v||'').toLowerCase();if(t.includes('schatten')||t.includes('sanktion')||t.includes('shadow'))return'shadow';if(t.includes('rausch')||t.includes('drogen')||t.includes('drug')||t.includes('kokain')||t.includes('crime'))return'drugs';if(t.includes('iuu')||t.includes('fisch'))return'iuu';if(t.includes('cyber')||t.includes('kriti')||t.includes('hafen')||t.includes('gnss'))return'cyber';if(t.includes('störung')||t.includes('safety')||t.includes('havarie')||t.includes('kollision'))return'safety';if(t.includes('umwelt')||t.includes('pollution')||t.includes('öl')||t.includes('marpol'))return'environment';if(t.includes('hybrid')||t.includes('phase')||t.includes('sabotage')||t.includes('drohne')||t.includes('research'))return'hybrid';return'other'}function normalizeSeverity(v){if(/^(?:unbekannt|unknown)$/i.test(String(v||"").trim()))return"unbekannt";let t=String(v||'').toLowerCase();if(t.includes('hoch')||t.includes('high'))return'hoch';if(t.includes('niedrig')||t.includes('low'))return'niedrig';return'mittel'}
+function optChecked(id){const el=document.getElementById(id);return !el||!!el.checked;}
+function researchWindow(date,period){
+  const end=date===todayISO()?new Date():new Date(date+'T23:59:59.999');
+  if(!WLCore.parseDate(date).value||!Number.isFinite(end.getTime()))return null;
   let start;
   if(period==='Wochenübersicht letzte 8 Tage'){
-    start=new Date(end);start.setDate(start.getDate()-7);start.setHours(0,0,0,0);
+    start=new Date(end);
+    start.setDate(start.getDate()-7);
+    start.setHours(0,0,0,0);
   }else{
     const hours=({'letzte 24 Stunden':24,'letzte 36 Stunden':36,'letzte 48 Stunden':48,'letzte 7 Tage':168})[period];
-    if(!hours)return 'Freies Importfenster: Zeitgrenzen ausdrücklich prüfen.';
+    if(!hours)return null;
     start=new Date(end.getTime()-hours*3600000);
   }
-  return start.toISOString()+' bis '+end.toISOString()+' (UTC, inklusive oberer Grenze).';
+  return {start:start.toISOString(),end:end.toISOString()};
 }
-function regionalResearchBlock(region){
-  if(!/\b(hessen|wiesbaden|mainz|rhein|rheingau|binnenschiff|bundeswasserstraße|fluss|kanal)\b/i.test(String(region||'')))return'';
-  return '\n\nREGIONALER BINNENSCHIFFFAHRTS-FOKUS – VORRANG VOR GLOBALER SUCHMATRIX\n'
-    + '- Der konkret gewählte lokale Untersuchungsraum ist der Primärfilter. Für Hessen/Wiesbaden ausdrücklich Rhein, Main, Häfen und Umschlag, Schleusen, Brücken, Pegel, Wasserstraßen, Binnenreedereien, Logistik, Schifffahrtspolizei sowie Baustellen und Sperrungen prüfen.\n'
-    + '- Recherchiere ergänzend bei ELWIS, Generaldirektion Wasserstraßen und Schifffahrt, zuständigen Wasserstraßen- und Schifffahrtsämtern, hessischen Behörden, Wasserschutzpolizei, Hafenunternehmen, Kommunen und regionalen Fachmedien.\n'
-    + '- Überregionale oder globale Meldungen nur bei nachweisbarem Bezug zum gewählten Gebiet übernehmen. Keine künstlichen lokalen Meldungen aus allgemeinen Welt- oder Nordseeereignissen ableiten.\n'
-    + '- Unter Wasserstraßenereignissen unterscheiden: konkreter Ereignisort (quellenbelegt), benannte Flussstrecke (regionaler Marker) und reiner Firmen-/Behördensitz (nur Kontext).\n';
+function actualResearchWindow(){
+  const range=researchWindow(document.getElementById('reportDate').value,document.getElementById('period').value);
+  return range?range.start+' bis '+range.end+' (UTC, inklusive oberer Grenze).':'Freies Importfenster: Zeitgrenzen ausdrücklich prüfen.';
 }
-function buildPrompt(){let date=document.getElementById('reportDate').value,period=document.getElementById('period').value,region=document.getElementById('region').value,audience=document.getElementById('audience').value;return `${promptRole(audience)}\n\nZeitraum: ${period}
-Tatsächliches Recherchefenster UTC: ${actualResearchWindow()}
-Prüfe Ereignis- und Publikationszeit gegen die angegebenen absoluten UTC-Grenzen. Kein stiller Recherchepuffer; zeitlich ältere Hintergrundinformationen nur zur Einordnung.
-Region/Fokus: ${region}\nAdressat/Modus: ${audience}${regionalResearchBlock(region)}${modePromptBlock(audience)}\n\nARBEITSPRINZIPIEN
-- Nutze neben allgemeinen Nachrichten gezielt Behördenmeldungen, Hafen-/Coast-Guard-Newsrooms, maritime Fachmedien, Intelligence-Firmen, MDA-Anbieter, Research-Institute, Versicherer/P&I und thematisch einschlägige Fachquellen.
-- Fasse gleichlautende Treffer zusammen, entferne Dubletten, verwerfe falsch-positive Treffer und trenne Fakten von Analyse.
-- Einzelquellen maximal C-Level, außer Behörden, große Agenturen oder mehrere unabhängige Quellen bestätigen den Sachverhalt.${researchOptionsBlock()}
-
-ZEITFENSTER- UND DATUMSREGELN, ZWINGEND
-- Das Zeitfenster ist hart auszulegen. Nimm nur Meldungen auf, deren Ereignisdatum oder Veröffentlichungsdatum innerhalb des angegebenen Zeitfensters liegt.
-- Für Stundenzeiträume gelten ausschließlich die oben angegebenen absoluten UTC-Grenzen. 24/36/48 Stunden sind exakt; sieben Tage sind 168 Stunden. Kein verdeckter Puffer oder abweichender Tagesabschluss.
-- Bei „Wochenübersicht letzte 8 Tage“ gilt der Beginn 00:00 Uhr Ortszeit vor sieben Kalendertagen, umgerechnet nach UTC, bis zum angegebenen Endzeitpunkt.
-- Alte Hintergrundinformationen dürfen zur Einordnung genutzt werden, aber nicht als eigene aktuelle Meldung ausgegeben werden.
-- Wenn eine Quelle heute erneut über ein älteres Ereignis berichtet, gib die Meldung nur aus, wenn die erneute Veröffentlichung selbst einen neuen Sachstand enthält. Sonst verwerfen.
-- Jede Meldung muss ein Datum enthalten. Wenn kein Datum feststellbar ist, nur in „Verworfene / nicht verwendete Treffer“ nennen.
-- Prüfe Datumsangaben ausdrücklich gegen das Zeitfenster. Keine Meldungen außerhalb des Zeitfensters in den Hauptreport aufnehmen.
-- Bei relativen Formulierungen wie „yesterday“, „last week“, „recently“ oder „reported today“ das Datum normalisieren oder als prüfbedürftig markieren.
-- Erstelle vor der finalen Ausgabe intern eine Datumsprüfung pro Kandidat: IN_SCOPE oder OUT_OF_SCOPE. Gib im Hauptreport nur IN_SCOPE aus.
-
-EUROPA-FOKUS, ZWINGEND
-- Der primäre Such- und Bewertungsraum ist Europa und sein maritimes Vorfeld. Arbeite Europa zuerst ab, bevor globale Brennpunkte aufgenommen werden.
-- Prüfe besonders gründlich: Nordsee, Ostsee, Ärmelkanal, Atlantikzugänge, Mittelmeer, Schwarzes Meer, Dänische Meerengen, Skagerrak/Kattegat, Straße von Gibraltar, Bosporus/Dardanellen, zentrale europäische Häfen sowie Offshore-, Energie- und Kommunikationsinfrastruktur.
-- Berücksichtige ausdrücklich Deutschland, Niederlande, Belgien, Frankreich, UK, Irland, Dänemark, Norwegen, Schweden, Finnland, Polen, Baltikum, Spanien, Portugal, Italien, Griechenland, Türkei, Rumänien, Bulgarien und Ukraine.
-- Globale Brennpunkte aktiv mitprüfen, wenn ein plausibler Bezug zu Europa, europäischen Interessen oder europäischen maritimen Folgewirkungen bestehen kann. Dazu zählen Energieversorgung, Suez-/Mittelmeer-/Atlantikzugänge, EU-/UK-Sanktionen, Versicherungen, War-Risk, Reedereien, europäische Häfen, Warenströme, Blue-Crime-Korridore, Migration/Schleusung, Piraterie, Rauschgift, IUU, Unterseekabel, Offshore-Energie, KRITIS und geopolitische Chokepoints.
-- Wenn ein internationaler Vorfall aufgenommen wird, muss der Europa-Bezug kurz verifiziert und im Feld 'eu_relevance' sowie in der Einordnung benannt werden.
-- Wenn der Europa-Bezug nur indirekt ist, aber plausibel über Seewege, Versicherungen, Warenströme, Sanktionen, Energie oder Sicherheit wirkt, darf die Meldung aufgenommen werden; sie ist dann als „international mit Europa-Bezug“ einzuordnen.
-- Bei knapper Quellenlage nicht automatisch globale Meldungen bevorzugen. Erst prüfen, ob es kleinere, aber europäisch relevante Meldungen gibt. Danach internationale Meldungen mit verifizierbarem Europa-Bezug ergänzen.
-
-INTERNATIONALE ERGÄNZUNGSPRÜFUNG, ZWINGEND
-- Nach der Europa-Suchmatrix eine zweite Prüfung internationaler maritimer Brennpunkte durchführen: Rotes Meer/Bab el-Mandeb, Golf von Aden/Somalia, Persischer Golf/Hormus, Suez, Westafrika/Golf von Guinea, Südamerika-Kokainkorridore, Karibik/Mittelamerika, Südchinesisches Meer, Schwarzes Meer, globale Schattenflotten- und Sanktionsevasionsräume.
-- Internationale Meldungen nicht pauschal verwerfen. Übernimm sie, wenn mindestens ein belastbarer Europa-Bezug vorliegt: EU-/UK-Reederei, EU-/UK-Flagge, europäische Crew, europäische Ware, europäischer Hafen, EU-/UK-Sanktion, P&I/Versicherung, War-Risk, Energie-/LNG-/Ölversorgung, Ausweichroute über Suez/Mittelmeer/Atlantik, maritime Lieferkette, Blue Crime mit Ziel- oder Transitbezug Europa.
-- Für Blue Crime ausdrücklich prüfen: Kokain- und Containerkorridore nach Europa, Piraterie mit Suez-/EU-Shipping-Bezug, IUU/forced labour mit EU-Marktbezug, Schleusung/Migration auf maritimen Routen, Umweltkriminalität und illegale STS-/Öltransfers mit europäischem Versicherungs- oder Hafenbezug.
-- Für maritime Geopolitik ausdrücklich prüfen: Chokepoints, Blockaden, militärische Spannungen, Seewege, Embargos, Sanktionsdurchsetzung, Flottenbewegungen und Folgen für europäische Energie-, Handels- oder Sicherheitsinteressen.
-
-EUROPA-SUCHMATRIX, ZWINGEND
-- Cyber/KRITIS Europa: europäische Häfen, Terminal-IT, Port Community Systems, Terminal Operating Systems, Gate-Systeme, Reedereien, maritime Logistik, GNSS/AIS-Störungen in Ostsee/Nordsee, VTS, Lotsen, Schleusen, Offshore-Wind, Seekabel, Pipelines, LNG, Energiehäfen, Konverter und Umspannwerke.
-- Schattenflotte Europa: EU-/UK-/US-Sanktionsmeldungen mit Europa-Bezug, dänische Meerengen, Ostsee, Nordsee, Ärmelkanal, Gibraltar, Mittelmeer, Schwarzes Meer, STS-Aktivitäten, AIS-Lücken, P&I/Versicherung, PSC/Detentions, Flaggen-/Managerwechsel, russische Öl-/Produktentanker und LNG-/Ölhandelsketten.
-- Hybride Aktivitäten Europa: Sabotage-/Ausspähungsverdacht, Forschungs-/Survey-Schiffe, Drohnen/USV/UUV/UAV, militärische Nähe, Loitering, Kabel-/Pipeline-/Windpark-Nähe, GNSS-Jamming/Spoofing und Phase-Zero-Indikatoren.
-- Maritime Crime Europa: Antwerpen, Rotterdam, Hamburg, Bremerhaven, Le Havre, Algeciras, Valencia, Sines, Vigo, Zeebrugge, Felixstowe, Dublin, skandinavische Häfen sowie Ursprungskorridore Südamerika und Westafrika.
-- IUU/Umwelt/Safety Europa: Fischerei- und EEZ-Verstöße, Schutzgebiete, Transshipment/Reefer, Ölverschmutzung, Havarien, Kanal-/Chokepoint-Störungen sowie Wetter-/Infrastrukturfolgen mit Lagebildrelevanz.
-
-QUELLENHIERARCHIE\n1 Behörden, Gerichte, Coast Guard, Zoll, Polizei, Marine, Hafenbehörden, UN/EU/IMO/EMSA/UNODC/Europol/Interpol.\n2 Maritime Fachmedien, Versicherer, P&I Clubs, Klassifikationsgesellschaften.\n3 Intelligence-Firmen, MDA-, Satelliten-, AIS- und Sanktionsanalyseanbieter.\n4 Regionale Presse, NGOs, Thinktanks, Investigativmedien.\n5 Social Media, Telegram/X, Blogs nur als Hinweis.\n\nKATEGORIEN UND COLLECTION REQUIREMENTS\n1 HYBRIDE BEDROHUNGEN / PHASE ZERO: Sabotage/KRITIS-Nähe; Ausspähung/Research Vessel/Survey; GNSS/AIS/RF-Anomalien; Drohnen/UAV/USV/UUV; staatliche oder paramilitärische Aktivitäten.\n2 SCHATTENFLOTTE / SANKTIONEN / VERSICHERUNG: Tanker/STS; Flaggen-, Management- und Eigentümerwechsel; P&I/Versicherungszertifikate; PSC/Detentions/Umwelt; nicht-tankerbezogene Schattenlogistik.\n3 RAUSCHGIFTSCHMUGGEL / MARITIME CRIME: Südamerika Ost, Südamerika West/Anden-Pazifik, Mittelamerika/Karibik, Westafrika/Nordwestafrika, Europa West/Nord. Prüfe Ursprungs-, Transit- und Endhafen, Containerroute, Re-Containerisierung, Transshipment at sea, Rip-on/Rip-off, Siegelmanipulation, Taucher, Magnetboxen, Sea Chests, Fischerei-/Yacht-/Kleinfrachtermodus, Insiderhinweise und belastbare OCG-/Kartell-/Broker-/Balkan-/Mafia-/Clan-Bezüge. Nutze UNODC, Europol, MAOC-N, WCO, Global Initiative, Zoll-/Polizeimeldungen und Gerichtsverfahren.\n4 IUU / ILLEGALE FISCHEREI: EEZ-/Lizenzverstöße, AIS/VMS-Manipulation, Transshipment/Reefer, Zwangsarbeit/Menschenhandel/Crew-Ausbeutung, Gewalt gegen Kontrollen oder staatlich gedeckte Flotten.\n5 HAFEN / KRITIS / CYBER / OPERATIVE STÖRUNGEN: Hafen-IT/TOS/PCS/Gate-Systeme; VTS/Lotsen/Schleusen; Offshore-Wind/Seekabel/Pipelines/LNG/Konverter/Umspannwerke; Safety-Vorfälle; Supply-Chain-Störungen.\n\nANALYSEACHSEN JE MELDUNG
-TTP/Modus Operandi; Akteurs-/Netzwerkbezug; Korridor/Chokepoint; Deutschland-/EU-Bezug; Schiff/IMO/MMSI; Hafen/UN-LOCODE; Evidenz; offene Prüffelder.
-
-GPT-5.5-HINWEIS / STRICT FINAL MODE
-- Arbeite intern gründlich, aber gib keine Herleitung, keine Zusammenfassung und keine Quellenzitate außerhalb des JSON aus.
-- Die finale Antwort muss für ChatGPT/GPT-5.5 als kopierbares Feld erscheinen: genau ein Markdown-Codeblock mit Sprachkennung json.
-- Vor dem Codeblock darf kein Text stehen. Nach dem Codeblock darf kein Text stehen.
-- Innerhalb des Codeblocks muss ein einziges valides JSON-Objekt stehen.
-
-OUTPUT-VERTRAG, ZWINGEND – KOPIERBARER JSON-CODEBLOCK
-- Antworte ausschließlich in dieser Form:
-~~~json
-{ "meta": {}, "items": [], "discarded": { "OUT_OF_SCOPE": [], "DUPLIKAT": [], "IRRELEVANT": [] } }
-~~~
-- Nutze in der echten Antwort drei Backticks statt Tilden für den json-Codeblock.
-- Kein Text außerhalb dieses einen Codeblocks.
-- Innerhalb des Codeblocks: keine Kommentare, keine trailing commas, keine Markdown-Links, keine Fußnoten, keine Quellenzitate.
-- Alle Schlüssel und String-Werte müssen mit doppelten Anführungszeichen geschrieben werden.
-- Mehrzeilige Texte als kurze Sätze schreiben; keine echten Zeilenumbrüche innerhalb von String-Werten verwenden.
-- Verwende keine Platzhalter wie „siehe oben“. Wenn eine Angabe fehlt, nutze "" oder [] und erkläre den Prüfbedarf in prueffelder_de/prueffelder_en.
-- Die App akzeptiert den kompletten Codeblock oder nur das JSON-Objekt. Der JSON-Inhalt muss mit JSON.parse fehlerfrei lesbar sein.
-- Das JSON-Objekt hat exakt drei Top-Level-Felder: "meta", "items", "discarded".
-- "items" enthält ausschließlich IN_SCOPE-Meldungen.
-- "discarded" enthält OUT_OF_SCOPE, DUPLIKAT und IRRELEVANT als Arrays.
-- Alle berichtsfähigen Textfelder müssen zweisprachig geliefert werden: *_de und *_en.
-- Die deutsche Benutzeroberfläche bleibt deutsch; die App kann aus demselben JSON deutsche oder englische Reports erzeugen.
-
-ANTI-MARKDOWN-/LINK-REGELN, ZWINGEND
-- Nutze in "sources" ausschließlich rohe URL-Strings. Beispiel: "https://example.org/article".
-- Verboten in "sources": Markdown-Links, eckige Klammern, runde Klammern, HTML, Quellenlabels oder erklärender Text. Keine Formate wie "[Reuters](https://...)", "[https://...]" oder "Reuters: https://...".
-- URLs dürfen ausschließlich im Feld "sources" stehen. Keine URLs in region_de, region_en, corridor_de, corridor_en, assessment_*, evidence_*, reason_* oder anderen Textfeldern.
-- In keinem String dürfen Markdown-Link-Artefakte vorkommen: keine Zeichenfolge "](http", kein "[http", keine eingebetteten URL-Klammern, keine HTML-Links.
-- Bereinige Quellen vor der Ausgabe: entferne führende "[", schließende "]", Klammern, Anführungszeichenreste, Tracking-Klammern und Markdown-Syntax. Übrig bleibt nur die nackte URL.
-- Wenn eine Quelle nicht als nackte URL rekonstruierbar ist, lasse sie aus "sources" weg und benenne den Prüfbedarf in prueffelder_de/prueffelder_en.
-
-JSON-SCHEMA, EXAKT EINZUHALTEN:
-{
-  "meta": {
-    "report_date": "YYYY-MM-DD",
-    "period": "...",
-    "language_mode": "bilingual_de_en",
-    "output_contract": "json_only",
-    "source_count": 0,
-    "item_count": 0,
-    "report_summary_de": "5–8 Sätze: bestätigter Lagekern, wichtigste Muster und Wechselwirkungen zwischen den Meldungen, operative und wirtschaftliche Folgen, belastbare Russland-/China-/Economic-Security-Bezüge, Unsicherheiten und konkrete offene Fragen. Keine Wiederholung einzelner Überschriften.",
-    "report_summary_en": "5–8 sentences: confirmed situation core, key patterns and links across items, operational and economic effects, substantiated Russia/China/economic-security links, uncertainties and concrete open questions. Do not repeat individual headlines.",
-    "priority_findings_de": ["3–6 priorisierte, konkrete Befunde mit Lagewert; keine Überschriftenwiederholung."],
-    "priority_findings_en": ["3–6 prioritised, concrete findings with intelligence value; do not repeat headlines."],
-    "search_coverage": {
-      "web_research_enabled": true,
-      "ukmto_checked": true,
-      "marine_shipping_authorities_checked": true,
-      "maritime_executive_checked": true,
-      "gcaptain_checked": true,
-      "vesseltracker_checked": true,
-      "cyber_authorities_checked": true,
-      "drone_hybrid_scan_checked": true,
-      "russia_china_economic_security_checked": true,
-      "bafa_russia_sanctions_checked": true,
-      "bfv_espionage_context_checked": true,
-      "negative_findings_de": ["..."],
-      "negative_findings_en": ["..."],
-      "notes_de": "...",
-      "notes_en": "..."
-    }
-  },
-  "items": [
-    {
-      "date": "YYYY-MM-DD",
-      "time_window_status": "IN_SCOPE",
-      "headline_de": "...",
-      "headline_en": "...",
-      "summary_de": "80–180 Zeichen",
-      "summary_en": "80–180 characters",
-      "assessment_de": "2–4 Sätze, analytisch, mit Muster-/Prüfbezug",
-      "assessment_en": "2–4 sentences, analytical, with pattern and verification logic",
-      "category": "hybrid|shadow|drugs|iuu|cyber|safety|environment|other",
-      "category_de": "...",
-      "category_en": "...",
-      "subcategory_de": "...",
-      "subcategory_en": "...",
-      "severity": "hoch|mittel|niedrig",
-      "evidence_de": "A/B/C/D + kurze Begründung",
-      "evidence_en": "A/B/C/D + brief rationale",
-      "sources": ["https://..."],
-      "region_de": "...",
-      "region_en": "...",
-      "corridor_de": "...",
-      "corridor_en": "...",
-      "country": "...",
-      "port": "...",
-      "locode": "...",
-      "ship_name": "...",
-      "imo": "...",
-      "mmsi": "...",
-      "actor_type_de": "...",
-      "actor_type_en": "...",
-      "ttp_de": "...",
-      "ttp_en": "...",
-      "eu_relevance_de": "...",
-      "eu_relevance_en": "...",
-      "economic_security_relevance_de": "Konkrete Wirkung oder: Kein belastbarer Economic-Security-Bezug erkennbar.",
-      "economic_security_relevance_en": "Concrete effect or: No substantiated economic-security relevance identified.",
-      "russia_china_link_de": "Konkreter Bezug oder: Kein belastbarer Russland-/China-Bezug erkennbar.",
-      "russia_china_link_en": "Concrete link or: No substantiated Russia/China link identified.",
-      "espionage_or_influence_indicator_de": "Indikator oder: Kein belastbarer Spionage-/Einflussindikator erkennbar.",
-      "espionage_or_influence_indicator_en": "Indicator or: No substantiated espionage/influence indicator identified.",
-      "sanctions_or_dual_use_angle_de": "Bezug oder: Kein belastbarer Sanktions-/Dual-Use-Bezug erkennbar.",
-      "sanctions_or_dual_use_angle_en": "Link or: No substantiated sanctions/dual-use angle identified.",
-      "maritime_supply_chain_link_de": "Wirkung oder: Keine konkrete maritime Lieferkettenwirkung belastbar erkennbar.",
-      "maritime_supply_chain_link_en": "Impact or: No concrete maritime supply-chain effect substantiated.",
-      "prueffelder_de": ["..."],
-      "prueffelder_en": ["..."],
-      "places": [
-        {
-          "name": "...",
-          "lat": 0,
-          "lon": 0,
-          "type": "port|region|sea|city|country|chokepoint",
-          "precision": "exact|approximate|regional|unknown",
-          "role": "event_location|corridor|context|origin|destination",
-          "geo_source": "UNLOCODE|IHO|AIS|source|local_gazetteer|unknown",
-          "locode": ""
-        }
-      ]
-    }
-  ],
-  "discarded": {
-    "OUT_OF_SCOPE": [
-      {"title":"...", "date":"YYYY-MM-DD", "reason_de":"...", "reason_en":"..."}
-    ],
-    "DUPLIKAT": [
-      {"title":"...", "merged_into":"...", "reason_de":"...", "reason_en":"..."}
-    ],
-    "IRRELEVANT": [
-      {"title":"...", "reason_de":"...", "reason_en":"..."}
-    ]
-  }
+function buildPrompt(){
+  const value=id=>document.getElementById(id)?.value||'';
+  const date=value('reportDate'),period=value('period'),region=value('region');
+  return HonkyTonkReport.buildPrompt({
+    date,period,region,audience:value('audience'),window:researchWindow(date,period),
+    inland:/\b(hessen|wiesbaden|mainz|rhein|rheingau|binnenschiff|bundeswasserstraße|fluss|kanal)\b/i.test(region),
+    web:optChecked('webResearchEnabled'),mandatory:optChecked('mandatoryMaritimeSources'),cyber:optChecked('cyberDroneDeepSearch'),
+    economic:optChecked('russiaChinaEconomicSecurity'),negatives:optChecked('negativeCoverageNotes'),
+    preset:value('researchPreset'),queries:value('researchQueries'),reads:value('researchReads'),followups:value('researchFollowups'),
+    executive:HONKY_EXECUTIVE
+  });
 }
-
-
-SEARCH-COVERAGE-LOGIK, ZWINGEND
-- meta.search_coverage dokumentiert, welche Pflichtbereiche geprüft wurden und welche Negativmeldungen bestehen.
-- search_coverage ist kein Ersatz für items[]. Relevante Treffer gehören in items[], leere/negative Suchabdeckung in meta.search_coverage.negative_findings_de/en.
-- Wenn eine Pflichtquelle nicht erreichbar war, setze den jeweiligen checked-Wert auf false und erkläre dies in notes_de/notes_en.
-- Wenn ein Bereich erreichbar geprüft wurde, aber keine verwertbare Meldung ergab, setze checked=true und schreibe eine kurze Negativmeldung.
-- Die Economic-Security-/Russland-China-Felder sind je item Pflicht. Wenn kein besonderer Bezug belegt ist, ist dies ausdrücklich und quellennah als Negativfeststellung einzutragen, nicht als leerer String.
-
-GESAMTLAGE / TEXTEXPORT, ZWINGEND
-- meta.report_summary_de und meta.report_summary_en sind Pflichtfelder und werden als Lagekern in den deutschen bzw. englischen Markdown-/TXT-/PDF-Report übernommen.
-- Erstelle beide Fassungen fachlich gleichwertig. Deutsch ist führend; Englisch ist eine vollständige Übersetzung und darf weder gekürzt noch nur als Wiederholung von Überschriften ausgegeben werden.
-- Jede Fassung umfasst 5–8 belastbare Sätze. Sie verdichtet den bestätigten Sachstand, Prioritäten, wiederkehrende TTP-/Akteurs-/Korridormuster, operative Folgen, Economic-Security-/Russland-/China-Bezüge, Datenlücken und konkrete Anschlussfragen. Trenne bestätigte Befunde, plausible Zusammenhänge und offene Punkte klar.
-- Die Gesamtlage ist eine Synthese über alle items, keine Liste und keine Wiederholung der Einzelmeldungen. Keine neue Tatsachenbehauptung ohne Quellenbasis in items oder search_coverage.
-- meta.priority_findings_de und meta.priority_findings_en enthalten zusätzlich 3–6 prägnante, priorisierte Befunde. Jeder Punkt nennt einen konkreten Lagewert oder Prüfbedarf; keine allgemeinen Floskeln und keine Duplikate der Überschriften.
-
-PFLICHTFELDER JE BERICHTSFÄHIGEM ITEM, ZWINGEND
-- Die deutsche Fassung ist führend und fachlich vollständig; die englische Fassung muss inhaltlich gleichwertig sein. Kein Feld darf durch eine verkürzte englische Wiederholung des Titels ersetzt werden.
-- Immer nichtleer ausgeben: assessment_de/en (2–4 analytische Sätze), subcategory_de/en, evidence_de/en, region_de/en, corridor_de/en, ttp_de/en, eu_relevance_de/en, prueffelder_de/en (je mindestens ein konkreter Prüfpunkt) sowie alle fünf Economic-Security-/Russland-China-Feldpaare.
-- Die fünf Economic-Security-/Russland-China-Feldpaare sind: economic_security_relevance_*, russia_china_link_*, espionage_or_influence_indicator_*, sanctions_or_dual_use_angle_* und maritime_supply_chain_link_*.
-- Wenn ein besonderer Bezug nicht belegt ist, schreibe ausdrücklich die passende Negativfeststellung (z. B. „Kein belastbarer Russland-/China-Bezug erkennbar.“). Niemals "", "n/a", "unbekannt" oder einen Platzhalter verwenden.
-- assessment benennt nur belegten Sachstand und trennt klar zwischen bestätigt, plausibel und offen. ttp beschreibt die beobachtete oder behauptete Wirkweise; bei fehlender belastbarer Wirkweise: „Keine belastbare TTP ableitbar; … prüfen.“
-- prueffelder enthalten konkrete Anschlussrecherche, keine Floskeln. Der Bericht soll für jede Meldung denselben analytischen Informationsgehalt wie ein qualifizierter manueller HonkyTonk-Eintrag liefern.
-
-GEOREFERENZ-LOGIK, ZWINGEND
-- Die KI übernimmt die Georeferenzierung. Für jedes berichtsfähige item muss places[] bewusst befüllt werden; ein leeres Array ist nur zulässig, wenn weder Quelle noch Recherche einen benennbaren Ort, Hafen, Seeweg, Seegebiet oder Staat nennen.
-- Sobald ein benannter Hafen, Ort, eine Meerenge, ein Seegebiet, ein Korridor oder ein Herkunfts-/Zielort vorliegt, gib mindestens ein places[]-Objekt aus. „OTHER“, „GLOBAL“, „Europa“ oder „EU“ sind keine Orte und dürfen nicht als Kartenpunkt verwendet werden.
-- Nur eine quellenbelegte Ereigniskoordinate darf role="event_location" und precision="exact" tragen. Ist lediglich der Ereignisort (Stadt/Hafen) bestätigt, darf dessen nachgewiesene Referenzposition höchstens approximate/regional sein. geo_source muss die tatsächliche Herkunft nennen; ein Firmensitz ist kein Ereignisort.
-- Nur benanntes Seegebiet / Route / Flussabschnitt / Chokepoint ohne konkrete Ereignisposition: role="corridor", type="sea|region|chokepoint", precision="regional" und belegte Referenz-/Mittelpunktkoordinate; geo_source="IHO", "source" oder "local_gazetteer".
-- Kontextort ohne belastbaren Ereignisbezug: role="context"; er wird im Text geführt, aber nicht als Hauptmarker kartiert. Fehlende belastbare Koordinate: precision="unknown" und lat/lon leer lassen; nicht schätzen.
-- Für jede Koordinate lat/lon als Dezimalzahl (WGS-84) ausgeben. Keine Koordinaten aus allgemeinem Länderwissen erfinden; bei regionalen Markern ist nur ein klar als regional gekennzeichneter Mittelpunkt zulässig.
-- Für Häfen möglichst UN/LOCODE verwenden. Referenz: UNECE UN/LOCODE Code List by Country and Territory.
-- Für Seegebiete, Meerengen und Chokepoints IHO S-23 / Limits of Oceans and Seas als Benennungs- und Abgrenzungsreferenz nutzen, aber nicht als politische Grenze verstehen.
-- UN/LOCODE ist die bevorzugte Hafenreferenz; IHO ist die bevorzugte Seegebiets-/Chokepoint-Referenz.
-- Keine Koordinaten erfinden. Wenn eine genaue Position nicht belastbar bekannt ist, precision="unknown" oder precision="regional" setzen.
-- Keine Sammelbegriffe wie "Europa", "EU", "globale Brennpunkte" oder "europäischer Raum" als Kartenpunkt ausgeben.
-- Regionale Räume nur als Kontext-/Korridormarker ausgeben, nicht als punktgenaue Ereignisposition.
-- role="context" wird nur im Report erwähnt, nicht als Hauptmarker geplottet.
-- precision="unknown" wird nicht kartiert.
-- precision="regional" wird als regionaler Marker behandelt.
-
-OUTPUT-CHECK VOR FINALER JSON-AUSGABE
-1. Prüfe gedanklich, ob JSON.parse auf den Inhalt innerhalb des json-Codeblocks ohne Fehler funktionieren würde.
-2. Prüfe, dass außerhalb des einen json-Codeblocks kein Text steht.
-3. Hat jedes item ein Datum und time_window_status="IN_SCOPE"?
-4. Hat jedes item mindestens eine Quelle als nackte URL, die exakt mit http:// oder https:// beginnt und keine Klammern/Markdown enthält?
-5. Kommen URLs ausschließlich im Feld sources vor und in keinem anderen Textfeld?
-6. Hat jedes item prueffelder_de und prueffelder_en?
-6. Hat jedes item eu_relevance_de und eu_relevance_en?
-7. Hat jedes item places[] mit role, precision und geo_source? Bei einem benannten Ort, Hafen, Seegebiet, Korridor oder Chokepoint darf places[] nicht leer sein.
-8. Ist meta.search_coverage vorhanden und enthält es Negativmeldungen für geprüfte Pflichtbereiche ohne Treffer?
-9. Sind verworfene Rohdaten ausschließlich im JSON-Feld discarded erklärt?
-
-MOwlSINT WHITE LIGHTNING / CRAWLER-/TALKWALKER-/MAIL-ROHDATEN / IMPORTTREFFER:
-[HIER DESTILLIERTE ROHDATEN AUS MOwlSINT WHITE LIGHTNING EINFÜGEN]
-
-WICHTIG: White Lightning ist nur eine regelbasierte Vorfilterung ohne KI-Zusammenfassung. Erst harmonisieren, Dubletten zusammenführen, Datum prüfen und falsch-positive Treffer verwerfen. Danach ausschließlich einen kopierbaren json-Codeblock mit dem oben definierten JSON-Objekt ausgeben.`}function promptWithImports(){let stats=window.whiteLightningLastStats||null;let txt=buildPrompt()+'\n\n---\nMOwlSINT WHITE LIGHTNING · DESTILLIERTE ROHDATEN / IMPORTTREFFER\n---\n';txt+='Hinweis: Die folgenden Importtreffer wurden vor dem Prompt regelbasiert ohne KI-Zusammenfassung verdichtet. White Lightning entfernt Mailheader/Footer, Warnbanner, quoted-printable-Müll, Syndication-Dubletten und Low-Quality-Ballast und kann Voodoo-Whiskers-JSON-Exports mit events[] als Rohdatenquelle einlesen. Behandle die Snippets als Rohdaten-Extrakte, nicht als geprüfte Analyse.\n';if(stats)txt+='White-Lightning-Statistik: '+stats.raw_blocks+' Rohblöcke → '+stats.returned+' Importblöcke; Dubletten entfernt: '+stats.duplicates_removed+'; Low-Quality entfernt: '+stats.low_quality_removed+'; Modus: '+stats.mode+'.\n';if(!imports.length)return txt+'Keine Importtreffer vorhanden.\n';imports.forEach((x,i)=>{txt+='\n['+(i+1)+']\n';txt+='Titel: '+(x.title||'')+'\n';txt+='Datum: '+(x.date||'')+'\n';txt+='Quelle: '+(x.source||'')+'\n';txt+='URL: '+(x.url||'')+'\n';txt+='Quelletyp: '+(x.source_type||'')+'\n';txt+='Keep-Reasons: '+((x.keep_reason||[]).join(', '))+'\n';txt+='Dubletten entfernt: '+(x.duplicate_count||0)+'\n';txt+='Quellenqualität lokal: '+(x.source_score||'')+'\n';txt+='Kategorie-Vorschlag lokal: '+(CATS[x.category]?.label||'')+'\n';txt+='Gewichtung-Vorschlag lokal: '+(x.severity||'')+'\n';txt+='Text/Snippet: '+(x.snippet||x.raw||'')+'\n';if((x.urls||[]).length>1)txt+='Weitere URLs: '+x.urls.join(' | ')+'\n'});return txt+'\n---\nBitte diese destillierten Importtreffer erst harmonisieren, Dubletten zusammenführen, Datum prüfen und ausschließlich einen kopierbaren json-Codeblock mit dem oben definierten JSON-Objekt ausgeben.\n'}function updatePrompt(){document.getElementById('promptBox').value=buildPrompt()}async function copyPromptWithImports(){await navigator.clipboard.writeText(promptWithImports());alert('Prompt inklusive Talkwalker-Rohdaten kopiert.')}function downloadPromptWithImports(){download(`${reportBaseName()}_Prompt.txt`,promptWithImports())}
+function promptWithImports(){
+  const items=imports.map(row=>{
+    const record=row.evidence||{};
+    const date=field=>field?{value:field.value,status:field.status,raw:field.raw,utc:field.timestamp}:null;
+    return {
+      id:row.id,title:row.title,excerpt:row.snippet,
+      event_date:date(record.event_date),publication_date:date(record.publication_date),update_date:date(record.update_date),
+      report_date:date(record.report_date),source:row.source,original_url:row.url||null,
+      links:row.urls||[],source_assignment:record.provenance?.source_assignment,
+      source_quality:row.source_quality_hint,topic_hints:row.keep_reason,
+      entities:record.entities,related:record.event_links,review:record.review
+    };
+  });
+  return buildPrompt()+'\n\nROHDATEN FÜR PHASE 1 · '+items.length+' Kandidaten\n'+JSON.stringify(items,null,2);
+}
+function updatePrompt(){document.getElementById('promptBox').value=buildPrompt();}
+async function copyPromptWithImports(){
+  try{await navigator.clipboard.writeText(promptWithImports());alert('Prompt mit lokalen Meldungskandidaten kopiert.');}
+  catch{alert('Zwischenablage blockiert. Der vollständige Prompt kann als TXT gespeichert werden.');}
+}
+function downloadPromptWithImports(){download(reportBaseName()+'_Prompt.txt',promptWithImports());}
+function bindResearchBudget(){
+  const preset=document.getElementById('researchPreset');
+  preset.addEventListener('change',()=>{
+    const initial=HonkyTonkReport.budget({preset:preset.value});
+    document.getElementById('researchQueries').value=initial.queries;
+    document.getElementById('researchReads').value=initial.reads;
+    document.getElementById('researchFollowups').value=initial.followups;
+    updatePrompt();
+  });
+  for(const id of ['researchQueries','researchReads','researchFollowups'])document.getElementById(id).addEventListener('input',updatePrompt);
+}
 function reEsc(s){return String(s||"").split("").map(function(c){return ".*+?^${}()|[]\\".indexOf(c)>=0?"\\"+c:c}).join("")}
 function lookupPlace(name){let n=String(name||'').trim().toLowerCase();if(!n)return null;let exact=GAZ.find(g=>g.name.toLowerCase()===n);if(exact)return exact;let compact=n.replace(/[\s_\-\/]+/g,'');return GAZ.find(g=>g.name.toLowerCase().replace(/[\s_\-\/]+/g,'')===compact)||null}
 function parseCoord(v){if(typeof v==='number')return Number.isFinite(v)?v:undefined;if(typeof v!=='string')return undefined;const s=v.trim().replace(',','.');if(!/^-?\d+(?:\.\d+)?$/.test(s))return undefined;const n=Number(s);return Number.isFinite(n)?n:undefined}
@@ -629,10 +327,12 @@ function fromAiObj(o){
   let summary=summary_de||summary_en||shortSummary(assessment_de||assessment_en||'');
   if(!headline&&!summary)return null;
   let sourcesRaw=o.sources||o.quellen||[];
-  let sources=Array.isArray(sourcesRaw)?sourcesRaw.map(x=>typeof x==='string'?x:(x.url||x.link||x.source||'')).map(clean).filter(Boolean).slice(0,4):urlsFrom(String(sourcesRaw||'')).slice(0,4);
+  let sources=Array.isArray(sourcesRaw)?sourcesRaw.map(x=>typeof x==='string'?x:(x.url||x.link||x.source||'')).map(HonkyTonkReport.sourceUrl).filter(Boolean):urlsFrom(String(sourcesRaw||''));
   return{
     id:crypto.randomUUID(),
-    date:isoFromAny(o.date||o.datum)||document.getElementById('reportDate').value,
+    date:isoFromAny(o.date||o.datum),
+    event_date:isoFromAny(o.event_date),publication_date:isoFromAny(o.publication_date),
+    event_at:clean(o.event_at||''),published_at:clean(o.published_at||''),
     time_window_status:clean(o.time_window_status||'IN_SCOPE'),
     category:normalizeCat(o.category||o.kategorie||o.category_de||o.category_en||''),
     subcategory:clean(o.subcategory||o.unterkategorie||o.subcategory_de||''),
@@ -684,23 +384,12 @@ function fromAiObj(o){
     maritime_supply_chain_link_de:clean(o.maritime_supply_chain_link_de||''),
     maritime_supply_chain_link_en:clean(o.maritime_supply_chain_link_en||''),
     prueffelder:clean(o.prueffelder||o.prueffelder_de||o.further_checks_de||''),
-    prueffelder_de:pickLang(o,'prueffelder','de')||clean(o.prueffelder_de||o.prueffelder||''),
-    prueffelder_en:pickLang(o,'prueffelder','en')||clean(o.prueffelder_en||o.further_checks_en||''),
+    prueffelder_de:Array.isArray(o.prueffelder_de)?o.prueffelder_de.slice():clean(o.prueffelder_de||o.prueffelder||''),
+    prueffelder_en:Array.isArray(o.prueffelder_en)?o.prueffelder_en.slice():clean(o.prueffelder_en||o.further_checks_en||''),
     places:normalizePlaces(o.places||[])
   }
 }
-function parseMarkdownMeldungen(txt){let blocks=txt.split('\n**').map((x,i)=>i?'**'+x:x).map(x=>x.trim()).filter(Boolean),out=[];for(let b of blocks){let hm=b.match(/\*\*(.+?)\s*\((\d{2}\.\d{2}\.\d{4})\)\*\*/);if(!hm)continue;let lines=b.split('\n').map(clean).filter(Boolean),find=p=>lines.find(l=>l.toLowerCase().startsWith(p))||'',src=find('quellen:'),cat=find('kategorie:'),sub=find('unterkategorie:'),sev=find('gewichtung:'),ev=find('evidenz:'),ass=find('einordnung:'),pl=find('orte');let sum=lines.find(l=>!l.startsWith('**')&&!/^(einordnung|kategorie|unterkategorie|gewichtung|evidenz|quellen|orte)/i.test(l))||'';out.push({id:crypto.randomUUID(),date:isoFromAny(hm[2]),category:normalizeCat(cat),subcategory:sub.replace(/^Unterkategorie:\s*/i,''),severity:normalizeSeverity(sev),headline:clean(hm[1]),summary:sum||shortSummary(b),sources:urlsFrom(src),note:ass.replace(/^Einordnung:\s*/i,''),evidence:ev.replace(/^Evidenz:\s*/i,'')||'C2 - harmonisierte KI-Ausgabe',region:'',corridor:'',port:'',locode:'',ship_name:'',imo:'',mmsi:'',actor_type:'',ttp:'',eu_relevance:'',prueffelder:'',places:extractPlaces(pl)})}return out}function parseJsonPayload(txt){
-  let raw=String(txt||'').trim(),candidates=[];
-  let fenceRe=new RegExp('```(?:json)?\\s*([\\s\\S]*?)```','gi'),m;
-  while((m=fenceRe.exec(raw))!==null)candidates.push(m[1].trim());
-  candidates.push(raw);
-  let sObj=raw.indexOf('{'),eObj=raw.lastIndexOf('}');
-  if(sObj>=0&&eObj>sObj)candidates.push(raw.slice(sObj,eObj+1));
-  let sArr=raw.indexOf('['),eArr=raw.lastIndexOf(']');
-  if(sArr>=0&&eArr>sArr)candidates.push(raw.slice(sArr,eArr+1));
-  for(let c of candidates){try{return JSON.parse(c)}catch(err){}}
-  return null
-}
+function parseMarkdownMeldungen(txt){let blocks=txt.split('\n**').map((x,i)=>i?'**'+x:x).map(x=>x.trim()).filter(Boolean),out=[];for(let b of blocks){let hm=b.match(/\*\*(.+?)\s*\((\d{2}\.\d{2}\.\d{4})\)\*\*/);if(!hm)continue;let lines=b.split('\n').map(clean).filter(Boolean),find=p=>lines.find(l=>l.toLowerCase().startsWith(p))||'',src=find('quellen:'),cat=find('kategorie:'),sub=find('unterkategorie:'),sev=find('gewichtung:'),ev=find('evidenz:'),ass=find('einordnung:'),pl=find('orte');let sum=lines.find(l=>!l.startsWith('**')&&!/^(einordnung|kategorie|unterkategorie|gewichtung|evidenz|quellen|orte)/i.test(l))||'';out.push({id:crypto.randomUUID(),date:isoFromAny(hm[2]),category:normalizeCat(cat),subcategory:sub.replace(/^Unterkategorie:\s*/i,''),severity:normalizeSeverity(sev),headline:clean(hm[1]),summary:sum||shortSummary(b),sources:urlsFrom(src),note:ass.replace(/^Einordnung:\s*/i,''),evidence:ev.replace(/^Evidenz:\s*/i,'')||'C2 - harmonisierte KI-Ausgabe',region:'',corridor:'',port:'',locode:'',ship_name:'',imo:'',mmsi:'',actor_type:'',ttp:'',eu_relevance:'',prueffelder:'',places:extractPlaces(pl)})}return out}function parseJsonPayload(text){return HonkyTonkReport.parsePayload(text);}
 function extractItemsFromPayload(payload){
   if(Array.isArray(payload))return payload;
   if(payload&&typeof payload==='object'){
@@ -711,73 +400,67 @@ function extractItemsFromPayload(payload){
 
 function defaultDiscarded(){return{OUT_OF_SCOPE:[],DUPLIKAT:[],IRRELEVANT:[]}}
 function normalizeDiscarded(d){let out=defaultDiscarded();if(!d||typeof d!=='object')return out;for(let k of Object.keys(out)){if(Array.isArray(d[k]))out[k]=d[k]}return out}
-function normalizeJsonPayloadForCopy(payload){let items=extractItemsFromPayload(payload);let meta={report_date:document.getElementById('reportDate').value||stamp(),period:document.getElementById('period').value,language_mode:'bilingual_de_en',output_contract:'json_only',source_count:imports.length,item_count:Array.isArray(items)?items.length:0};let discarded=defaultDiscarded();if(payload&&typeof payload==='object'&&!Array.isArray(payload)){meta={...meta,...(payload.meta||{})};discarded=normalizeDiscarded(payload.discarded||payload.verworfene||payload.rejected)}return{meta,items:Array.isArray(items)?items:[],discarded}}
-function reportItemToJson(r){return{date:r.date||'',time_window_status:r.time_window_status||'IN_SCOPE',headline_de:r.headline_de||r.headline||'',headline_en:r.headline_en||r.headline||'',summary_de:r.summary_de||r.summary||'',summary_en:r.summary_en||r.summary||'',assessment_de:r.assessment_de||r.note||'',assessment_en:r.assessment_en||r.note||'',category:r.category||'other',category_de:CATS[r.category]?.label||'',category_en:CATS_EN[r.category]||'',subcategory_de:r.subcategory_de||r.subcategory||'',subcategory_en:r.subcategory_en||r.subcategory||'',severity:r.severity||'mittel',evidence_de:r.evidence_de||r.evidence||'',evidence_en:r.evidence_en||r.evidence||'',sources:Array.isArray(r.sources)?r.sources:[],region_de:r.region_de||r.region||'',region_en:r.region_en||r.region||'',corridor_de:r.corridor_de||r.corridor||'',corridor_en:r.corridor_en||r.corridor||'',country:r.country||'',port:r.port||'',locode:r.locode||'',ship_name:r.ship_name||'',imo:r.imo||'',mmsi:r.mmsi||'',actor_type_de:r.actor_type_de||r.actor_type||'',actor_type_en:r.actor_type_en||r.actor_type||'',ttp_de:r.ttp_de||r.ttp||'',ttp_en:r.ttp_en||r.ttp||'',eu_relevance_de:r.eu_relevance_de||r.eu_relevance||'',eu_relevance_en:r.eu_relevance_en||r.eu_relevance||'',economic_security_relevance_de:r.economic_security_relevance_de||'',economic_security_relevance_en:r.economic_security_relevance_en||'',russia_china_link_de:r.russia_china_link_de||'',russia_china_link_en:r.russia_china_link_en||'',espionage_or_influence_indicator_de:r.espionage_or_influence_indicator_de||'',espionage_or_influence_indicator_en:r.espionage_or_influence_indicator_en||'',sanctions_or_dual_use_angle_de:r.sanctions_or_dual_use_angle_de||'',sanctions_or_dual_use_angle_en:r.sanctions_or_dual_use_angle_en||'',maritime_supply_chain_link_de:r.maritime_supply_chain_link_de||'',maritime_supply_chain_link_en:r.maritime_supply_chain_link_en||'',prueffelder_de:Array.isArray(r.prueffelder_de)?r.prueffelder_de:(r.prueffelder_de||r.prueffelder?[String(r.prueffelder_de||r.prueffelder)]:[]),prueffelder_en:Array.isArray(r.prueffelder_en)?r.prueffelder_en:(r.prueffelder_en?[String(r.prueffelder_en)]:[]),places:Array.isArray(r.places)?r.places:[]}}
-function defaultSearchCoverage(){return{web_research_enabled:optChecked('webResearchEnabled'),ukmto_checked:false,marine_shipping_authorities_checked:false,maritime_executive_checked:false,gcaptain_checked:false,vesseltracker_checked:false,cyber_authorities_checked:false,drone_hybrid_scan_checked:false,russia_china_economic_security_checked:false,bafa_russia_sanctions_checked:false,bfv_espionage_context_checked:false,negative_findings_de:[],negative_findings_en:[],notes_de:'Bei manuell erzeugtem Report-JSON nicht automatisch befüllt.',notes_en:'Not automatically populated for locally generated report JSON.'}}
-function jsonPayloadFromReports(){return{meta:{...reportMeta,report_date:document.getElementById('reportDate').value||stamp(),period:document.getElementById('period').value,language_mode:'bilingual_de_en',output_contract:'json_only',source_count:imports.length,item_count:reports.length,search_coverage:reportMeta.search_coverage||defaultSearchCoverage()},items:reports.map(reportItemToJson),discarded:defaultDiscarded()}}
-function isPlainUrl(s){s=String(s||'').trim();return /^https?:\/\/[^\s<>'"\[\]\(\)]+$/i.test(s)}
-function hasMarkdownUrlArtifact(s){s=String(s||'');return /\]\s*\(\s*https?:\/\//i.test(s)||/\[\s*https?:\/\//i.test(s)||/<a\s/i.test(s)||/%22|%5B|%5D|%28|%29/i.test(s)}
-function scanTextForUrlLeak(obj,path,issues){
-  if(obj==null)return;
-  if(typeof obj==='string'){
-    let inSources=/\.sources\.\d+$/.test(path);
-    if(inSources){
-      if(!isPlainUrl(obj))issues.push('FEHLER: '+path+' ist keine nackte URL: '+String(obj).slice(0,80));
-      if(hasMarkdownUrlArtifact(obj))issues.push('FEHLER: '+path+' enthält Markdown-/Link-Artefakte.');
-    }else{
-      if(/https?:\/\//i.test(obj))issues.push('FEHLER: '+path+' enthält eine URL. URLs dürfen nur im Feld sources stehen.');
-      if(hasMarkdownUrlArtifact(obj))issues.push('FEHLER: '+path+' enthält Markdown-Link-Artefakte.');
-    }
-    return;
+function normalizeJsonPayloadForCopy(payload){
+  if(Array.isArray(payload)){
+    const sources=new Set(payload.flatMap(item=>Array.isArray(item?.sources)?item.sources.map(HonkyTonkReport.sourceUrl).filter(Boolean):[]));
+    return HonkyTonkReport.cleanPayload({meta:{report_date:stamp(),period:document.getElementById('period').value,
+      language_mode:'bilingual_de_en',output_contract:'json_only',source_count:sources.size,item_count:payload.length},
+      items:payload,discarded:defaultDiscarded()});
   }
-  if(Array.isArray(obj)){obj.forEach((v,i)=>scanTextForUrlLeak(v,path+'.'+i,issues));return}
-  if(typeof obj==='object'){Object.keys(obj).forEach(k=>scanTextForUrlLeak(obj[k],path?path+'.'+k:k,issues))}
+  return HonkyTonkReport.cleanPayload(payload);
 }
-function validateBilingualJsonPayload(payload){
-  let issues=[];
-  if(!payload||typeof payload!=='object'||Array.isArray(payload)){issues.push('FEHLER: Top-Level muss ein JSON-Objekt sein.');return issues}
-  if(!payload.meta||typeof payload.meta!=='object')issues.push('FEHLER: meta fehlt oder ist kein Objekt.');
-  if(!Array.isArray(payload.items))issues.push('FEHLER: items fehlt oder ist kein Array.');
-  if(!payload.discarded||typeof payload.discarded!=='object')issues.push('FEHLER: discarded fehlt oder ist kein Objekt.');
-  if(!clean(payload.meta?.report_summary_de)||!clean(payload.meta?.report_summary_en))issues.push('FEHLER: meta.report_summary_de/report_summary_en müssen vollständig sein.');
-  else if(clean(payload.meta.report_summary_de).length<300||clean(payload.meta.report_summary_en).length<300)issues.push('FEHLER: meta.report_summary_de/report_summary_en sind zu kurz; erwartet wird jeweils eine umfassende Gesamtlage von mindestens 300 Zeichen.');
-  if(!Array.isArray(payload.meta?.priority_findings_de)||!payload.meta.priority_findings_de.length||!Array.isArray(payload.meta?.priority_findings_en)||!payload.meta.priority_findings_en.length)issues.push('FEHLER: meta.priority_findings_de/priority_findings_en müssen nichtleere Arrays sein.');
-  (payload.items||[]).forEach((it,i)=>{
-    let n=i+1;
-    const requiredPairs=[['assessment_de','assessment_en'],['subcategory_de','subcategory_en'],['evidence_de','evidence_en'],['region_de','region_en'],['corridor_de','corridor_en'],['ttp_de','ttp_en'],['eu_relevance_de','eu_relevance_en'],['economic_security_relevance_de','economic_security_relevance_en'],['russia_china_link_de','russia_china_link_en'],['espionage_or_influence_indicator_de','espionage_or_influence_indicator_en'],['sanctions_or_dual_use_angle_de','sanctions_or_dual_use_angle_en'],['maritime_supply_chain_link_de','maritime_supply_chain_link_en']];
-    if(!it.date)issues.push('FEHLER: Item '+n+': date fehlt.');
-    if(it.time_window_status!=='IN_SCOPE')issues.push('FEHLER: Item '+n+': time_window_status ist nicht IN_SCOPE.');
-    if(!it.headline_de||!it.headline_en)issues.push('FEHLER: Item '+n+': headline_de/headline_en unvollständig.');
-    if(!it.summary_de||!it.summary_en)issues.push('FEHLER: Item '+n+': summary_de/summary_en unvollständig.');
-    requiredPairs.forEach(([de,en])=>{if(!clean(it[de])||!clean(it[en]))issues.push('FEHLER: Item '+n+': '+de+'/'+en+' unvollständig.');});
-    if(!Array.isArray(it.sources)||!it.sources.length)issues.push('FEHLER: Item '+n+': sources fehlt oder ist leer.');
-    if(Array.isArray(it.sources)){
-      it.sources.forEach((s,j)=>{if(!isPlainUrl(s))issues.push('FEHLER: Item '+n+' Source '+(j+1)+': keine nackte URL: '+String(s).slice(0,70));});
-      if(!it.sources.some(s=>isPlainUrl(s)))issues.push('FEHLER: Item '+n+': mindestens eine echte nackte Quellen-URL fehlt.');
-    }
-    if(!Array.isArray(it.places))issues.push('FEHLER: Item '+n+': places ist kein Array.');
-    if(Array.isArray(it.places)){
-      if(!it.places.length)issues.push('FEHLER: Item '+n+': places[] ist leer; berichtsfähige Meldungen benötigen mindestens eine KI-Georeferenz.');
-      it.places.forEach((p,j)=>{
-        if(!p.role)issues.push('HINWEIS: Item '+n+' Place '+(j+1)+': role fehlt.');
-        if(!p.precision)issues.push('HINWEIS: Item '+n+' Place '+(j+1)+': precision fehlt.');
-        if(!p.geo_source)issues.push('HINWEIS: Item '+n+' Place '+(j+1)+': geo_source fehlt.');
-      })
-    }
-    if(!Array.isArray(it.prueffelder_de)||!Array.isArray(it.prueffelder_en)||!it.prueffelder_de.length||!it.prueffelder_en.length)issues.push('FEHLER: Item '+n+': prueffelder_de/prueffelder_en müssen nichtleere Arrays sein.');
-  });
-  scanTextForUrlLeak(payload,'',issues);
-  return issues
+function reportItemToJson(r){return{date:r.date||'',event_date:r.event_date||'',publication_date:r.publication_date||'',event_at:r.event_at||'',published_at:r.published_at||'',time_window_status:r.time_window_status||'IN_SCOPE',headline_de:r.headline_de||r.headline||'',headline_en:r.headline_en??'',summary_de:r.summary_de||r.summary||'',summary_en:r.summary_en??'',assessment_de:r.assessment_de||r.note||'',assessment_en:r.assessment_en??'',category:r.category||'other',category_de:CATS[r.category]?.label||'',category_en:CATS_EN[r.category]||'',subcategory_de:r.subcategory_de||r.subcategory||'',subcategory_en:r.subcategory_en??'',severity:r.severity||'mittel',evidence_de:r.evidence_de||r.evidence||'',evidence_en:r.evidence_en??'',sources:Array.isArray(r.sources)?r.sources:[],region_de:r.region_de||r.region||'',region_en:r.region_en??'',corridor_de:r.corridor_de||r.corridor||'',corridor_en:r.corridor_en??'',country:r.country||'',port:r.port||'',locode:r.locode||'',ship_name:r.ship_name||'',imo:r.imo||'',mmsi:r.mmsi||'',actor_type_de:r.actor_type_de||r.actor_type||'',actor_type_en:r.actor_type_en??'',ttp_de:r.ttp_de||r.ttp||'',ttp_en:r.ttp_en??'',eu_relevance_de:r.eu_relevance_de||r.eu_relevance||'',eu_relevance_en:r.eu_relevance_en??'',economic_security_relevance_de:r.economic_security_relevance_de||'',economic_security_relevance_en:r.economic_security_relevance_en||'',russia_china_link_de:r.russia_china_link_de||'',russia_china_link_en:r.russia_china_link_en||'',espionage_or_influence_indicator_de:r.espionage_or_influence_indicator_de||'',espionage_or_influence_indicator_en:r.espionage_or_influence_indicator_en||'',sanctions_or_dual_use_angle_de:r.sanctions_or_dual_use_angle_de||'',sanctions_or_dual_use_angle_en:r.sanctions_or_dual_use_angle_en||'',maritime_supply_chain_link_de:r.maritime_supply_chain_link_de||'',maritime_supply_chain_link_en:r.maritime_supply_chain_link_en||'',prueffelder_de:Array.isArray(r.prueffelder_de)?r.prueffelder_de:(r.prueffelder_de||r.prueffelder?[String(r.prueffelder_de||r.prueffelder)]:[]),prueffelder_en:Array.isArray(r.prueffelder_en)?r.prueffelder_en:(r.prueffelder_en?[String(r.prueffelder_en)]:[]),places:Array.isArray(r.places)?r.places:[]}}
+function defaultSearchCoverage(){return{web_research_enabled:optChecked('webResearchEnabled'),ukmto_checked:false,marine_shipping_authorities_checked:false,maritime_executive_checked:false,gcaptain_checked:false,vesseltracker_checked:false,cyber_authorities_checked:false,drone_hybrid_scan_checked:false,russia_china_economic_security_checked:false,bafa_russia_sanctions_checked:false,bfv_espionage_context_checked:false,negative_findings_de:[],negative_findings_en:[],notes_de:'Bei manuell erzeugtem Report-JSON nicht automatisch befüllt.',notes_en:'Not automatically populated for locally generated report JSON.'}}
+function jsonPayloadFromReports(){
+  const sources=new Set(reports.flatMap(report=>(report.sources||[]).map(WLCore.normalizeUrl).filter(Boolean)));
+  return {meta:{...reportMeta,report_date:document.getElementById('reportDate').value||stamp(),
+    period:document.getElementById('period').value,language_mode:'bilingual_de_en',output_contract:'json_only',
+    source_count:Math.max(sources.size,reportMeta.source_count||0),item_count:reports.length,
+    search_coverage:reportMeta.search_coverage||defaultSearchCoverage()},
+    items:reports.map(reportItemToJson),discarded:reportDiscarded||defaultDiscarded()};
+}
+
+function validateBilingualJsonPayload(payload,{local=false}={}){
+  const meta=payload?.meta;
+  const window=researchWindow(meta?.report_date||document.getElementById('reportDate').value,
+    meta?.period||document.getElementById('period').value);
+  return HonkyTonkReport.validate(payload,{executive:HONKY_EXECUTIVE,window,local});
 }
 function hasFatalJsonIssues(issues){return (issues||[]).some(x=>String(x).startsWith('FEHLER:'))}
 function setJsonStatus(msg,kind='ok'){let el=document.getElementById('jsonStatus');if(!el)return;el.className='small '+(kind==='bad'?'json-status-bad':kind==='warn'?'json-status-warn':'json-status-ok');el.textContent=msg}
-function writeJsonBox(payload,source='input'){let normalized=normalizeJsonPayloadForCopy(payload);let warnings=validateBilingualJsonPayload(normalized);let fatal=hasFatalJsonIssues(warnings);let box=document.getElementById('jsonOutputBox');if(box)box.value=JSON.stringify(normalized,null,2);if(warnings.length){setJsonStatus((source==='report'?'Report-JSON erzeugt, ':'JSON geprüft, ')+(fatal?'NICHT IMPORTIERBAR, ':'')+warnings.length+' Hinweis(e): '+warnings.slice(0,4).join(' | ')+(warnings.length>4?' …':''),fatal?'bad':'warn')}else{setJsonStatus((source==='report'?'Report-JSON erzeugt: ':'JSON gültig: ')+normalized.items.length+' item(s), kopierbar.','ok')}return normalized}
+function writeJsonBox(payload,source='input'){let normalized=normalizeJsonPayloadForCopy(payload);let warnings=validateBilingualJsonPayload(normalized,{local:source==='report'});let fatal=hasFatalJsonIssues(warnings);let box=document.getElementById('jsonOutputBox');if(box)box.value=JSON.stringify(normalized,null,2);if(warnings.length){setJsonStatus((source==='report'?'Report-JSON erzeugt, ':'JSON geprüft, ')+(fatal?'NICHT IMPORTIERBAR, ':'')+warnings.length+' Hinweis(e): '+warnings.slice(0,4).join(' | ')+(warnings.length>4?' …':''),fatal?'bad':'warn')}else{setJsonStatus((source==='report'?'Report-JSON erzeugt: ':'JSON gültig: ')+(normalized?.items?.length||0)+' item(s), kopierbar.','ok')}return normalized}
 function mirrorAiJsonOutput(){let txt=(document.getElementById('aiOutput')?.value||'');let box=document.getElementById('jsonOutputBox');if(box)box.value=txt;if(txt.trim())setJsonStatus('KI-Ausgabe im kopierbaren JSON-Fenster gespiegelt. Für Formatierung: JSON prüfen / formatieren.', 'warn');else setJsonStatus('Noch keine KI-Ausgabe eingefügt.', 'bad')}
 function validateAndFormatJsonOutput(){let txt=(document.getElementById('aiOutput')?.value||'').trim();let box=document.getElementById('jsonOutputBox');if(!txt){if(reports.length)return generateReportJsonBox();if(box)box.value='';setJsonStatus('Keine KI-Ausgabe und keine Report-Meldungen vorhanden.', 'bad');return null}let payload=parseJsonPayload(txt);if(!payload){if(box)box.value=txt;setJsonStatus('Kein valides JSON erkannt. Rohtext bleibt im kopierbaren JSON-Fenster sichtbar. Erwartet wird ein JSON-Codeblock oder ein einzelnes JSON-Objekt mit meta, items, discarded.', 'bad');return null}return writeJsonBox(payload,'input')}
-function generateReportJsonBox(){if(!reports.length){setJsonStatus('Noch keine Report-Meldungen vorhanden.', 'bad');return null}return writeJsonBox(jsonPayloadFromReports(),'report')}
+function generateReportJsonBox(){if(!reports.length&&!reportMeta.report_date){setJsonStatus('Noch keine Report-Meldungen vorhanden.', 'bad');return null}return writeJsonBox(jsonPayloadFromReports(),'report')}
 async function copyJsonOutputBox(){let box=document.getElementById('jsonOutputBox');if(!box||!box.value.trim()){let p=validateAndFormatJsonOutput();if(!p)return}await navigator.clipboard.writeText(document.getElementById('jsonOutputBox').value);setJsonStatus('JSON in die Zwischenablage kopiert.','ok')}
 function parseHarmonized(txt){let payload=parseJsonPayload(txt);if(!payload)return[];let arr=extractItemsFromPayload(payload);if(arr.length){let converted=arr.map(fromAiObj).filter(Boolean);if(converted.length)return converted}return[]}
-function importHarmonizedOutput(){try{let txt=document.getElementById('aiOutput').value.trim();if(!txt){setImportStatus('Bitte zuerst die harmonisierte KI-Ausgabe einfügen.',true);alert('Bitte zuerst die harmonisierte KI-Ausgabe einfügen.');return}let payload=parseJsonPayload(txt);if(!payload){let box=document.getElementById('jsonOutputBox');if(box)box.value=txt;setImportStatus('Kein gültiges JSON erkannt. Rohtext steht im kopierbaren JSON-Fenster. Bitte Prompt erneut laufen lassen oder JSON-Codeblock korrigieren.',true);setJsonStatus('Kein gültiges JSON erkannt. Erwartet wird ein json-Codeblock oder ein JSON-Objekt mit meta, items und discarded.','bad');return}let normalized=writeJsonBox(payload,'input');let issues=validateBilingualJsonPayload(normalized);if(hasFatalJsonIssues(issues)){setImportStatus('JSON formal lesbar, aber strukturell unbrauchbar. Bitte Prompt erneut laufen lassen oder Quellen/Link-Artefakte bereinigen.',true);return}let parsed=parseHarmonized(txt);if(!parsed.length){setImportStatus('JSON ist lesbar, aber es wurden keine items erkannt.',true);setJsonStatus('JSON lesbar, aber items[] fehlt oder ist leer.','bad');return}reportMeta={...(normalized.meta||{})};reports=[...reports,...parsed];dedupeReports();sortReports(false);renderEditor();renderReport();generateReportJsonBox();setImportStatus(parsed.length+' Meldung(en) einschließlich zweisprachiger Gesamtlage in den Report übernommen.')}catch(e){console.error(e);setImportStatus('Fehler beim Übernehmen: '+e.message,true);alert('Fehler beim Übernehmen: '+e.message)}}
+function importHarmonizedOutput(){
+  const text=document.getElementById('aiOutput').value.trim();
+  if(!text){setImportStatus('Bitte zuerst die harmonisierte KI-Ausgabe einfügen.',true);return;}
+  const payload=parseJsonPayload(text);
+  if(!payload){
+    document.getElementById('jsonOutputBox').value=text;
+    setImportStatus('Kein vollständiges JSON. Erwartet wird ein einzelnes Objekt mit meta, items und discarded.',true);
+    setJsonStatus('JSON-Syntax oder Codeblock prüfen. Der eingefügte Text bleibt erhalten.','bad');
+    return;
+  }
+  const normalized=writeJsonBox(payload,'input');
+  const issues=validateBilingualJsonPayload(normalized);
+  if(hasFatalJsonIssues(issues)){
+    setImportStatus(issues.filter(value=>value.startsWith('FEHLER:')).slice(0,3).join(' | '),true);
+    return;
+  }
+  try{
+    const converted=normalized.items.map(fromAiObj);
+    reportMeta={...normalized.meta};
+    reportDiscarded=normalized.discarded;
+    reports=[...reports,...converted];
+    dedupeReports();sortReports(false);renderEditor();renderReport();generateReportJsonBox();
+    setImportStatus(converted.length?converted.length+' Meldung(en) einschließlich zweisprachiger Gesamtlage übernommen.':
+      'Bericht mit 0 Meldungen übernommen. Rechercheabdeckung und Hinweise stehen im JSON.');
+  }catch(error){setImportStatus('Fehler beim Übernehmen · '+error.message,true);}
+}
+
 function bindSection04Action(id,action){let button=document.getElementById(id);if(!button)return;button.addEventListener('click',event=>{event.preventDefault();try{let result=action();if(result&&typeof result.catch==='function')result.catch(error=>{console.error(error);setJsonStatus('Aktion fehlgeschlagen: '+(error?.message||error),'bad')})}catch(error){console.error(error);setJsonStatus('Aktion fehlgeschlagen: '+(error?.message||error),'bad')}})}
 function installSection04Actions(){
   bindSection04Action('aiImportButton',importHarmonizedOutput);
@@ -809,14 +492,45 @@ function parseArchivedMarkdown(md,fileName='Archiv.md'){
   return {settings:parseArchivedMarkdownSettings(text),items,fileName};
 }
 function openArchiveMarkdownPicker(){let inp=document.getElementById('archiveMarkdownInput');if(inp){inp.value='';inp.click()}}
-async function loadArchivedMarkdownFiles(evt){let files=[...(evt.target.files||[])];if(!files.length)return;let replace=true;if(reports.length)replace=confirm('Archivierte Markdown-Datei(en) laden und aktuellen Report ersetzen?\nOK = ersetzen, Abbrechen = anhängen.');if(replace)reports=[];let total=0,firstSettings=null,failed=[];for(let f of files){try{let txt=await readFileSmart(f);let parsed=parseArchivedMarkdown(txt,f.name);if(parsed.settings&&!firstSettings)firstSettings=parsed.settings;if(parsed.items.length){reports.push(...parsed.items);total+=parsed.items.length}else failed.push(f.name)}catch(e){console.error(e);failed.push(f.name)}}if(firstSettings&&files.length===1)applyArchivedMarkdownSettings(firstSettings);dedupeReports();sortReports(false);renderEditor();renderReport();generateReportJsonBox();updatePrompt();let msg=total+' Meldung(en) aus archiviertem Markdown geladen.'+(failed.length?' Nicht erkannt: '+failed.join(', '):'');let el=document.getElementById('manualStatus')||document.getElementById('importStatus');if(el){el.style.color=failed.length?'#ffe1a4':'#b8ffc4';el.textContent=msg}alert(msg)}
-function dedupeReports(){let seen=new Set();reports=reports.filter(r=>{let k=((r.sources||[])[0]||r.headline).toLowerCase().slice(0,140);if(seen.has(k))return false;seen.add(k);return true})}function addManualMeldung(){reports.unshift({id:crypto.randomUUID(),date:document.getElementById('reportDate').value,category:'hybrid',subcategory:'',severity:'mittel',headline:'Neue maritime Meldung',summary:'Kurzmeldung ergänzen.',sources:[],note:'',evidence:'C2 - manuell angelegt',region:'',corridor:'',port:'',locode:'',ship_name:'',imo:'',mmsi:'',actor_type:'',ttp:'',eu_relevance:'',prueffelder:'',places:[]});renderEditor();renderReport()}
+async function loadArchivedMarkdownFiles(event){
+  const files=[...(event.target.files||[])];
+  if(!files.length)return;
+  event.target.value='';
+  const replace=!reports.length||confirm('Archivierte Meldungen laden. OK ersetzt den Report. Abbrechen hängt die Meldungen an.');
+  const staged=[],failed=[];
+  let settings=null;
+  for(const file of files){
+    try{
+      const data=parseArchivedMarkdown(await readFileSmart(file),file.name);
+      if(!data.items.length){failed.push(file.name);continue;}
+      staged.push(...data.items);
+      if(!settings)settings=data.settings;
+    }catch(error){failed.push(file.name+' ('+error.message+')');}
+  }
+  if(staged.length){
+    if(replace){reportMeta={};reportDiscarded=null;}
+    reports=replace?staged:[...reports,...staged];
+    if(settings&&files.length===1)applyArchivedMarkdownSettings(settings);
+    dedupeReports();sortReports(false);renderEditor();renderReport();generateReportJsonBox();updatePrompt();
+  }
+  const message=staged.length+' Meldung(en) aus archiviertem Markdown übernommen.'
+    +(failed.length?' Datei prüfen · '+failed.join(', '):'');
+  setImportStatus(message,!staged.length);
+}
+function dedupeReports(){
+  const seen=new Set();
+  reports=reports.filter(report=>{
+    const key=HonkyTonkReport.duplicateKey(report);
+    if(seen.has(key))return false;
+    seen.add(key);return true;
+  });
+}function addManualMeldung(){reports.unshift({id:crypto.randomUUID(),date:document.getElementById('reportDate').value,category:'hybrid',subcategory:'',severity:'mittel',headline:'Neue maritime Meldung',summary:'Kurzmeldung ergänzen.',sources:[],note:'',evidence:'C2 - manuell angelegt',region:'',corridor:'',port:'',locode:'',ship_name:'',imo:'',mmsi:'',actor_type:'',ttp:'',eu_relevance:'',prueffelder:'',places:[]});renderEditor();renderReport()}
 function manualVal(id){let el=document.getElementById(id);return el?clean(el.value):''}
 function setManualStatus(msg,bad=false){let el=document.getElementById('manualStatus');if(el){el.style.color=bad?'#ffb8b8':'#b8ffc4';el.textContent=msg}}
 function buildManualReportObject(){let ft=manualVal('manualFreeText');let headline=manualVal('manualHeadline')||titleFromText(ft)||'Manueller Lagebeitrag';let summary=manualVal('manualSummary')||shortSummary(ft)||'Manueller Lagebeitrag ergänzt.';let assessment=manualVal('manualAssessment')||'';let placeText=[manualVal('manualPlaces'),manualVal('manualRegion'),manualVal('manualCorridor'),manualVal('manualPort')].filter(Boolean).join(', ');let sources=manualVal('manualSources').split(String.fromCharCode(10)).map(clean).filter(Boolean).slice(0,4);let category=manualVal('manualCategory')||categoryFor([headline,summary,assessment,ft].join(' '));return{id:crypto.randomUUID(),date:manualVal('manualDate')||isoFromAny(ft)||document.getElementById('reportDate').value,category:category,subcategory:manualVal('manualSubcategory'),severity:manualVal('manualSeverity')||severityFor([headline,summary,assessment,ft].join(' ')),headline:headline,summary:summary,sources:sources,note:assessment,evidence:'C2 - manueller Lagebeitrag, Quellenprüfung empfohlen',region:manualVal('manualRegion'),corridor:manualVal('manualCorridor'),port:manualVal('manualPort'),locode:'',ship_name:manualVal('manualShip'),imo:manualVal('manualImo'),mmsi:manualVal('manualMmsi'),actor_type:'',ttp:manualVal('manualTtp'),eu_relevance:'',prueffelder:'',places:dedupePlaces(extractPlaces(placeText).concat(manualVal('manualPlaces').split(',').map(clean).filter(Boolean).flatMap(n=>normalizePlaces([n]))))}}
 function addManualFromForm(){try{let r=buildManualReportObject();if(!r.headline||!r.summary){setManualStatus('Bitte mindestens Überschrift oder Freitext sowie Kurzmeldung ergänzen.',true);return}reports.unshift(r);dedupeReports();renderEditor();renderReport();setManualStatus('Manueller Lagebeitrag in den Report übernommen.')}catch(e){console.error(e);setManualStatus('Fehler: '+e.message,true)}}
 function clearManualForm(){['manualHeadline','manualSummary','manualAssessment','manualSubcategory','manualRegion','manualCorridor','manualPort','manualShip','manualImo','manualMmsi','manualTtp','manualPlaces','manualSources','manualFreeText'].forEach(id=>{let el=document.getElementById(id);if(el)el.value=''});let d=document.getElementById('manualDate');if(d)d.value=document.getElementById('reportDate').value;setManualStatus('Felder geleert.')}
-async function copyManualJsonPreview(){let r=buildManualReportObject();let obj={date:r.date,time_window_status:'IN_SCOPE',headline:r.headline,summary:r.summary,assessment:r.note,category:CATS[r.category]?.label||r.category,subcategory:r.subcategory,severity:r.severity,evidence:r.evidence,sources:r.sources,region:r.region,corridor:r.corridor,country:'',port:r.port,locode:r.locode,ship_name:r.ship_name,imo:r.imo,mmsi:r.mmsi,actor_type:r.actor_type,ttp:r.ttp,eu_relevance:r.eu_relevance,prueffelder:r.prueffelder,places:r.places};await navigator.clipboard.writeText(JSON.stringify(obj,null,2));setManualStatus('JSON-Vorschau kopiert.')}function sortReports(d=true){let sev={hoch:0,mittel:1,niedrig:2};reports.sort((a,b)=>(b.date||'').localeCompare(a.date||'')||(sev[a.severity]??3)-(sev[b.severity]??3));if(d){renderEditor();renderReport()}}function clearReports(){if(confirm('Alle Meldungen löschen?')){reports=[];reportMeta={};renderEditor();renderReport()}}function updateReport(id,f,v){let r=reports.find(x=>x.id===id);if(!r)return;if(f==='sources')r.sources=v.split(/\n|,\s*/).map(clean).filter(Boolean).slice(0,4);else if(f==='placesText')r.places=dedupePlaces(extractPlaces(v).concat(v.split(',').map(clean).filter(Boolean).map(n=>lookupPlace(n)||{name:n})));else r[f]=v;renderReport()}function delReport(id){reports=reports.filter(x=>x.id!==id);if(!reports.length)reportMeta={};renderEditor();renderReport()}
+async function copyManualJsonPreview(){let r=buildManualReportObject();let obj={date:r.date,time_window_status:'IN_SCOPE',headline:r.headline,summary:r.summary,assessment:r.note,category:CATS[r.category]?.label||r.category,subcategory:r.subcategory,severity:r.severity,evidence:r.evidence,sources:r.sources,region:r.region,corridor:r.corridor,country:'',port:r.port,locode:r.locode,ship_name:r.ship_name,imo:r.imo,mmsi:r.mmsi,actor_type:r.actor_type,ttp:r.ttp,eu_relevance:r.eu_relevance,prueffelder:r.prueffelder,places:r.places};await navigator.clipboard.writeText(JSON.stringify(obj,null,2));setManualStatus('JSON-Vorschau kopiert.')}function sortReports(d=true){let sev={hoch:0,mittel:1,niedrig:2};reports.sort((a,b)=>(b.date||'').localeCompare(a.date||'')||(sev[a.severity]??3)-(sev[b.severity]??3));if(d){renderEditor();renderReport()}}function clearReports(){if(confirm('Alle Meldungen löschen?')){reports=[];reportMeta={};reportDiscarded=null;reportMeta={};renderEditor();renderReport()}}function updateReport(id,f,v){let r=reports.find(x=>x.id===id);if(!r)return;if(f==='sources')r.sources=v.split(/\n|,\s*/).map(clean).filter(Boolean).slice(0,4);else if(f==='placesText')r.places=dedupePlaces(extractPlaces(v).concat(v.split(',').map(clean).filter(Boolean).map(n=>lookupPlace(n)||{name:n})));else r[f]=v;renderReport()}function delReport(id){reports=reports.filter(x=>x.id!==id);if(!reports.length)reportMeta={};renderEditor();renderReport()}
 function renderEditor(){let el=document.getElementById('reportEditor');if(!reports.length){el.innerHTML='<span class="small">Noch keine Meldungen.</span>';return}el.innerHTML=reports.map(r=>`<div class="editor-card"><div class="row"><div><label>Datum</label><input type="date" value="${esc(r.date)}" onchange="updateReport('${r.id}','date',this.value)"></div><div><label>Kategorie</label><select onchange="updateReport('${r.id}','category',this.value)">${Object.entries(CATS).map(([k,v])=>`<option value="${k}" ${r.category===k?'selected':''}>${esc(v.label)}</option>`).join('')}</select></div></div><div class="row"><div><label>Unterkategorie</label><input value="${esc(r.subcategory||'')}" onchange="updateReport('${r.id}','subcategory',this.value)"></div><div><label>Gewichtung</label><select onchange="updateReport('${r.id}','severity',this.value)"><option ${r.severity==='hoch'?'selected':''}>hoch</option><option ${r.severity==='mittel'?'selected':''}>mittel</option><option ${r.severity==='niedrig'?'selected':''}>niedrig</option></select></div></div><label>Überschrift</label><input value="${esc(r.headline)}" onchange="updateReport('${r.id}','headline',this.value)"><label>Kurzmeldung</label><textarea onchange="updateReport('${r.id}','summary',this.value)">${esc(r.summary)}</textarea><label>Einordnung</label><textarea onchange="updateReport('${r.id}','note',this.value)">${esc(r.note||'')}</textarea><div class="row3"><div><label>Region</label><input value="${esc(r.region||'')}" onchange="updateReport('${r.id}','region',this.value)"></div><div><label>Korridor</label><input value="${esc(r.corridor||'')}" onchange="updateReport('${r.id}','corridor',this.value)"></div><div><label>Hafen</label><input value="${esc(r.port||'')}" onchange="updateReport('${r.id}','port',this.value)"></div></div><div class="row3"><div><label>Schiff</label><input value="${esc(r.ship_name||'')}" onchange="updateReport('${r.id}','ship_name',this.value)"></div><div><label>IMO</label><input value="${esc(r.imo||'')}" onchange="updateReport('${r.id}','imo',this.value)"></div><div><label>MMSI</label><input value="${esc(r.mmsi||'')}" onchange="updateReport('${r.id}','mmsi',this.value)"></div></div><label>TTP / Modus</label><input value="${esc(r.ttp||'')}" onchange="updateReport('${r.id}','ttp',this.value)"><label>Evidenz</label><input value="${esc(r.evidence||'')}" onchange="updateReport('${r.id}','evidence',this.value)"><label>Orte / Regionen für Karte</label><input value="${esc((r.places||[]).map(p=>p.name).join(', '))}" onchange="updateReport('${r.id}','placesText',this.value)"><label>Quellen, max. 4</label><textarea onchange="updateReport('${r.id}','sources',this.value)">${esc((r.sources||[]).join('\n'))}</textarea><button class="danger" onclick="delReport('${r.id}')">Meldung löschen</button></div>`).join('')}
 function scopeFor(places){
   const forced=document.getElementById('mapMode').value;
@@ -982,7 +696,7 @@ downloadMarkdown=function(lang=outputLang()){download(`${reportFileBaseName(lang
 downloadText=function(lang=outputLang()){download(`${reportFileBaseName(lang)}.txt`,textReport(lang))}
 function downloadBilingualMarkdown(){downloadMarkdown('de');downloadMarkdown('en')}
 function downloadBilingualText(){downloadText('de');downloadText('en')}
-['reportDate','period','region','audience','mapMode','outputLanguage','webResearchEnabled','mandatoryMaritimeSources','cyberDroneDeepSearch','russiaChinaEconomicSecurity','negativeCoverageNotes'].forEach(id=>{let el=document.getElementById(id);if(el)el.addEventListener('input',()=>{updatePrompt();renderReport()})});let archiveInput=document.getElementById('archiveMarkdownInput');if(archiveInput)archiveInput.addEventListener('change',loadArchivedMarkdownFiles);installSection04Actions();updatePrompt();renderImports();renderEditor();renderReport();bindWhiteLightning();
+['reportDate','period','region','audience','mapMode','outputLanguage','webResearchEnabled','mandatoryMaritimeSources','cyberDroneDeepSearch','russiaChinaEconomicSecurity','negativeCoverageNotes'].forEach(id=>{let el=document.getElementById(id);if(el)el.addEventListener('input',()=>{updatePrompt();renderReport()})});let archiveInput=document.getElementById('archiveMarkdownInput');if(archiveInput)archiveInput.addEventListener('change',loadArchivedMarkdownFiles);installSection04Actions();updatePrompt();renderImports();renderEditor();renderReport();bindWhiteLightning();bindResearchBudget();
 </script>
 <script>
 /* Honky Tonk index2: isolated, deterministic Magic Paws adapter. No automatic network or LLM calls. */
